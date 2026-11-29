@@ -5,6 +5,8 @@ version: 1.0.0+1
 environment:
   sdk: ^3.11.0
 dependencies:
+  firebase_core: ^5.1.0
+  cloud_firestore: ^7.2.0
   flutter_thermal_printer: ^2.0.1
   syncfusion_flutter_pdf: ^33.1.44
   syncfusion_flutter_datagrid_export: ^33.1.44
