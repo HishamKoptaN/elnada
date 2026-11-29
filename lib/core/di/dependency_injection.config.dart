@@ -9,6 +9,7 @@
 // coverage:ignore-file
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+import 'package:cloud_firestore/cloud_firestore.dart' as _i974;
 import 'package:dio/dio.dart' as _i361;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart' as _i558;
 import 'package:get_it/get_it.dart' as _i174;
@@ -101,6 +102,7 @@ import '../networking/network_info.dart' as _i303;
 import 'api_module.dart' as _i804;
 import 'dio/api_module.dart' as _i158;
 import 'dio/dio_module.dart' as _i374;
+import 'firestore_module.dart' as _i431;
 import 'injection_module.dart' as _i212;
 
 // initializes the registration of main-scope dependencies inside of GetIt
@@ -112,6 +114,7 @@ Future<_i174.GetIt> $initGetIt(
   final gh = _i526.GetItHelper(getIt, environment, environmentFilter);
   final injectionModule = _$InjectionModule();
   final apiModule = _$ApiModule();
+  final firestoreModule = _$FirestoreModule();
   final dioModule = _$DioModule();
   await gh.factoryAsync<_i460.SharedPreferencesAsync>(
     () => injectionModule.prefs,
@@ -126,6 +129,7 @@ Future<_i174.GetIt> $initGetIt(
   gh.singleton<_i558.FlutterSecureStorage>(() => injectionModule.secureStorage);
   gh.lazySingleton<_i804.TokenStorage>(() => _i804.TokenStorage());
   gh.lazySingleton<_i158.TokenStorage>(() => _i158.TokenStorage());
+  gh.lazySingleton<_i974.FirebaseFirestore>(() => firestoreModule.firestore);
   gh.singleton<_i158.AuthInterceptor>(
     () => _i158.AuthInterceptor(gh<_i158.TokenStorage>()),
   );
@@ -275,5 +279,7 @@ Future<_i174.GetIt> $initGetIt(
 class _$InjectionModule extends _i212.InjectionModule {}
 
 class _$ApiModule extends _i158.ApiModule {}
+
+class _$FirestoreModule extends _i431.FirestoreModule {}
 
 class _$DioModule extends _i374.DioModule {}
