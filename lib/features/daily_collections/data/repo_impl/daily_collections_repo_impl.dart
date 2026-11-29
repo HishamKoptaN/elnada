@@ -5,22 +5,22 @@ import '../../../customers/data/mappers/customer_daily_reports_res_mapper.dart';
 import '../../../customers/domain/entities/customer_daily_reports_res_entity.dart';
 import '../../domain/entities/create_daily_collaction_req_entity.dart';
 import '../../domain/entities/update_daily_collection_req_entity.dart';
-import '../datasources/daily_collections_api.dart';
+import '../datasources/daily_collections_firestore.dart';
 import '../../domain/repo/daily_collections_repo.dart';
 import '../mappers/daily_collections_mapper.dart';
 import '../models/update_daily_collection_req_model.dart';
 
 @Singleton(as: DailyCollectionsRepo)
 class DailyCollectionsRepoImpl implements DailyCollectionsRepo {
-  final DailyCollectionsApi dailyCollectionsApi;
-  DailyCollectionsRepoImpl(this.dailyCollectionsApi);
+  final DailyCollectionsFirestoreDataSource dailyCollectionsDataSource;
+  DailyCollectionsRepoImpl(this.dailyCollectionsDataSource);
 
   @override
   Future<ApiResult<CustomerDailyReportEntity?>> create({
     required CreateDailyCollectionReqEntity createDailyCollectionReq,
   }) async {
     try {
-      final res = await dailyCollectionsApi.create(
+      final res = await dailyCollectionsDataSource.create(
         createDailyCollectionReqModel: createDailyCollectionReq.toModel(),
       );
       return ApiResult.success(data: res.toEntity());
@@ -36,7 +36,7 @@ class DailyCollectionsRepoImpl implements DailyCollectionsRepo {
     required UpdateDailyCollectionReqEntity updateDailyCollectionReq,
   }) async {
     try {
-      final res = await dailyCollectionsApi.update(
+      final res = await dailyCollectionsDataSource.update(
         updateDailyCollectionReqModel: UpdateDailyCollectionReqModel.fromEntity(
           updateDailyCollectionReq,
         ),

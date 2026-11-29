@@ -30,8 +30,8 @@ import '../../features/customers/present/blocs/bloc/customers_bloc.dart'
     as _i273;
 import '../../features/customers/present/blocs/create_customer_bloc/create_customer_bloc.dart'
     as _i1047;
-import '../../features/daily_collections/data/datasources/daily_collections_api.dart'
-    as _i903;
+import '../../features/daily_collections/data/datasources/daily_collections_firestore.dart'
+    as _i604;
 import '../../features/daily_collections/data/repo_impl/daily_collections_repo_impl.dart'
     as _i411;
 import '../../features/daily_collections/domain/repo/daily_collections_repo.dart'
@@ -42,8 +42,8 @@ import '../../features/daily_collections/present/bloc/daily_collections_bloc.dar
     as _i353;
 import '../../features/daily_collections/present/update_collection_bloc/update_daily_collections_bloc.dart'
     as _i795;
-import '../../features/daily_orders/data/datasources/daily_orders_api.dart'
-    as _i682;
+import '../../features/daily_orders/data/datasources/daily_orders_firestore.dart'
+    as _i42;
 import '../../features/daily_orders/data/repo_impl/daily_orders_repo_impl.dart'
     as _i668;
 import '../../features/daily_orders/domain/repo/daily_orders_repo.dart'
@@ -52,8 +52,8 @@ import '../../features/daily_orders/domain/usecases/daily_orders_use_cases.dart'
     as _i394;
 import '../../features/daily_orders/present/bloc/daily_orders_bloc.dart'
     as _i601;
-import '../../features/daily_transactions/data/datasources/daily_transactions_api.dart'
-    as _i116;
+import '../../features/daily_transactions/data/datasources/daily_transactions_firestore.dart'
+    as _i77;
 import '../../features/daily_transactions/data/repo_impl/daily_transactions_repo_impl.dart'
     as _i508;
 import '../../features/daily_transactions/domain/repo/daily_transactions_repo.dart'
@@ -158,15 +158,6 @@ Future<_i174.GetIt> $initGetIt(
       gh<_i158.LoggingInterceptor>(),
     ),
   );
-  gh.singleton<_i903.DailyCollectionsApi>(
-    () => _i903.DailyCollectionsApi(gh<_i361.Dio>()),
-  );
-  gh.singleton<_i682.DailyOrdersApi>(
-    () => _i682.DailyOrdersApi(gh<_i361.Dio>()),
-  );
-  gh.singleton<_i116.DailyTransactionsApi>(
-    () => _i116.DailyTransactionsApi(gh<_i361.Dio>()),
-  );
   gh.singleton<_i865.PriceDiscountApi>(
     () => _i865.PriceDiscountApi(gh<_i361.Dio>()),
   );
@@ -180,11 +171,36 @@ Future<_i174.GetIt> $initGetIt(
   gh.singleton<_i525.TransactionsDetailsRepo>(
     () => _i483.TransactionsDetailsRepoImpl(gh<_i106.TransactionsDetailsApi>()),
   );
-  gh.singleton<_i79.DailyTransactionsRepo>(
-    () => _i508.DailyTransactionsRepoImpl(gh<_i116.DailyTransactionsApi>()),
+  gh.singleton<_i604.DailyCollectionsFirestoreDataSource>(
+    () => _i604.DailyCollectionsFirestoreDataSource(
+      gh<_i974.FirebaseFirestore>(),
+      gh<_i293.FirestoreIdAllocator>(),
+    ),
+  );
+  gh.singleton<_i42.DailyOrdersFirestoreDataSource>(
+    () => _i42.DailyOrdersFirestoreDataSource(
+      gh<_i974.FirebaseFirestore>(),
+      gh<_i293.FirestoreIdAllocator>(),
+    ),
+  );
+  gh.singleton<_i77.DailyTransactionsFirestoreDataSource>(
+    () => _i77.DailyTransactionsFirestoreDataSource(
+      gh<_i974.FirebaseFirestore>(),
+      gh<_i293.FirestoreIdAllocator>(),
+    ),
   );
   gh.singleton<_i114.DailyCollectionsRepo>(
-    () => _i411.DailyCollectionsRepoImpl(gh<_i903.DailyCollectionsApi>()),
+    () => _i411.DailyCollectionsRepoImpl(
+      gh<_i604.DailyCollectionsFirestoreDataSource>(),
+    ),
+  );
+  gh.singleton<_i79.DailyTransactionsRepo>(
+    () => _i508.DailyTransactionsRepoImpl(
+      gh<_i77.DailyTransactionsFirestoreDataSource>(),
+    ),
+  );
+  gh.singleton<_i243.DailyCollectionsUseCases>(
+    () => _i243.DailyCollectionsUseCases(gh<_i114.DailyCollectionsRepo>()),
   );
   gh.singleton<_i274.DailyTransactionsUseCases>(
     () => _i274.DailyTransactionsUseCases(gh<_i79.DailyTransactionsRepo>()),
@@ -200,7 +216,7 @@ Future<_i174.GetIt> $initGetIt(
         _i179.TransactionsDetailsUseCases(gh<_i525.TransactionsDetailsRepo>()),
   );
   gh.singleton<_i550.DailyOrdersRepo>(
-    () => _i668.DailyOrdersRepoImpl(gh<_i682.DailyOrdersApi>()),
+    () => _i668.DailyOrdersRepoImpl(gh<_i42.DailyOrdersFirestoreDataSource>()),
   );
   gh.singleton<_i311.ProductsRepo>(
     () => _i249.ProductsRepoImpl(gh<_i38.ProductsApi>()),
@@ -216,9 +232,6 @@ Future<_i174.GetIt> $initGetIt(
   );
   gh.singleton<_i353.CustomersUseCases>(
     () => _i353.CustomersUseCases(gh<_i1055.CustomersRepo>()),
-  );
-  gh.singleton<_i243.DailyCollectionsUseCases>(
-    () => _i243.DailyCollectionsUseCases(gh<_i114.DailyCollectionsRepo>()),
   );
   gh.singleton<_i394.DailyOrdersUseCases>(
     () => _i394.DailyOrdersUseCases(gh<_i550.DailyOrdersRepo>()),
