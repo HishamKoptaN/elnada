@@ -19,7 +19,8 @@ import 'package:internet_connection_checker_plus/internet_connection_checker_plu
 import 'package:shared_preferences/shared_preferences.dart' as _i460;
 
 import '../../config/env.dart' as _i557;
-import '../../features/customers/data/datasources/customers_api.dart' as _i836;
+import '../../features/customers/data/datasources/customers_firestore.dart'
+    as _i114;
 import '../../features/customers/data/repo_impl/customers_repo_impl.dart'
     as _i16;
 import '../../features/customers/domain/repo/customers_repo.dart' as _i1055;
@@ -145,13 +146,18 @@ Future<_i174.GetIt> $initGetIt(
   gh.singleton<_i804.AuthInterceptor>(
     () => _i804.AuthInterceptor(gh<_i804.TokenStorage>()),
   );
+  gh.singleton<_i114.CustomersFirestoreDataSource>(
+    () => _i114.CustomersFirestoreDataSource(
+      gh<_i974.FirebaseFirestore>(),
+      gh<_i293.FirestoreIdAllocator>(),
+    ),
+  );
   gh.singleton<_i361.Dio>(
     () => dioModule.dio(
       gh<_i158.AuthInterceptor>(),
       gh<_i158.LoggingInterceptor>(),
     ),
   );
-  gh.singleton<_i836.CustomersApi>(() => _i836.CustomersApi(gh<_i361.Dio>()));
   gh.singleton<_i903.DailyCollectionsApi>(
     () => _i903.DailyCollectionsApi(gh<_i361.Dio>()),
   );
@@ -174,20 +180,17 @@ Future<_i174.GetIt> $initGetIt(
   gh.singleton<_i525.TransactionsDetailsRepo>(
     () => _i483.TransactionsDetailsRepoImpl(gh<_i106.TransactionsDetailsApi>()),
   );
-  gh.singleton<_i1055.CustomersRepo>(
-    () => _i16.CustomersRepoImpl(gh<_i836.CustomersApi>()),
-  );
   gh.singleton<_i79.DailyTransactionsRepo>(
     () => _i508.DailyTransactionsRepoImpl(gh<_i116.DailyTransactionsApi>()),
-  );
-  gh.singleton<_i353.CustomersUseCases>(
-    () => _i353.CustomersUseCases(gh<_i1055.CustomersRepo>()),
   );
   gh.singleton<_i114.DailyCollectionsRepo>(
     () => _i411.DailyCollectionsRepoImpl(gh<_i903.DailyCollectionsApi>()),
   );
   gh.singleton<_i274.DailyTransactionsUseCases>(
     () => _i274.DailyTransactionsUseCases(gh<_i79.DailyTransactionsRepo>()),
+  );
+  gh.singleton<_i1055.CustomersRepo>(
+    () => _i16.CustomersRepoImpl(gh<_i114.CustomersFirestoreDataSource>()),
   );
   gh.singleton<_i1013.PriceDiscountRepo>(
     () => _i80.PriceDiscountRepoImpl(gh<_i865.PriceDiscountApi>()),
@@ -202,17 +205,8 @@ Future<_i174.GetIt> $initGetIt(
   gh.singleton<_i311.ProductsRepo>(
     () => _i249.ProductsRepoImpl(gh<_i38.ProductsApi>()),
   );
-  gh.singleton<_i273.CustomersBloc>(
-    () => _i273.CustomersBloc(gh<_i353.CustomersUseCases>()),
-  );
   gh.singleton<_i703.ProductsUseCases>(
     () => _i703.ProductsUseCases(gh<_i311.ProductsRepo>()),
-  );
-  gh.singleton<_i14.DailyTransactionsBloc>(
-    () => _i14.DailyTransactionsBloc(
-      gh<_i274.DailyTransactionsUseCases>(),
-      gh<_i273.CustomersBloc>(),
-    ),
   );
   gh.singleton<_i524.ReturnProductsRepo>(
     () => _i113.ReturnProductsRepoImpl(gh<_i146.ReturnProductsApi>()),
@@ -220,11 +214,8 @@ Future<_i174.GetIt> $initGetIt(
   gh.singleton<_i894.PriceDiscountUseCases>(
     () => _i894.PriceDiscountUseCases(gh<_i1013.PriceDiscountRepo>()),
   );
-  gh.singleton<_i529.TransactionsDetailsBloc>(
-    () => _i529.TransactionsDetailsBloc(
-      gh<_i179.TransactionsDetailsUseCases>(),
-      gh<_i273.CustomersBloc>(),
-    ),
+  gh.singleton<_i353.CustomersUseCases>(
+    () => _i353.CustomersUseCases(gh<_i1055.CustomersRepo>()),
   );
   gh.singleton<_i243.DailyCollectionsUseCases>(
     () => _i243.DailyCollectionsUseCases(gh<_i114.DailyCollectionsRepo>()),
@@ -232,15 +223,12 @@ Future<_i174.GetIt> $initGetIt(
   gh.singleton<_i394.DailyOrdersUseCases>(
     () => _i394.DailyOrdersUseCases(gh<_i550.DailyOrdersRepo>()),
   );
-  gh.singleton<_i275.ProductsBloc>(
-    () => _i275.ProductsBloc(
-      gh<_i703.ProductsUseCases>(),
-      gh<_i273.CustomersBloc>(),
-    ),
+  gh.singleton<_i273.CustomersBloc>(
+    () => _i273.CustomersBloc(gh<_i353.CustomersUseCases>()),
   );
-  gh.singleton<_i1047.CreateCustomerBloc>(
-    () => _i1047.CreateCustomerBloc(
-      gh<_i353.CustomersUseCases>(),
+  gh.singleton<_i14.DailyTransactionsBloc>(
+    () => _i14.DailyTransactionsBloc(
+      gh<_i274.DailyTransactionsUseCases>(),
       gh<_i273.CustomersBloc>(),
     ),
   );
@@ -265,6 +253,12 @@ Future<_i174.GetIt> $initGetIt(
       gh<_i273.CustomersBloc>(),
     ),
   );
+  gh.singleton<_i529.TransactionsDetailsBloc>(
+    () => _i529.TransactionsDetailsBloc(
+      gh<_i179.TransactionsDetailsUseCases>(),
+      gh<_i273.CustomersBloc>(),
+    ),
+  );
   gh.singleton<_i601.DailyOrdersBloc>(
     () => _i601.DailyOrdersBloc(
       gh<_i394.DailyOrdersUseCases>(),
@@ -274,6 +268,18 @@ Future<_i174.GetIt> $initGetIt(
   gh.singleton<_i600.ReturnProductsBloc>(
     () => _i600.ReturnProductsBloc(
       gh<_i492.ReturnProductsUseCases>(),
+      gh<_i273.CustomersBloc>(),
+    ),
+  );
+  gh.singleton<_i275.ProductsBloc>(
+    () => _i275.ProductsBloc(
+      gh<_i703.ProductsUseCases>(),
+      gh<_i273.CustomersBloc>(),
+    ),
+  );
+  gh.singleton<_i1047.CreateCustomerBloc>(
+    () => _i1047.CreateCustomerBloc(
+      gh<_i353.CustomersUseCases>(),
       gh<_i273.CustomersBloc>(),
     ),
   );
