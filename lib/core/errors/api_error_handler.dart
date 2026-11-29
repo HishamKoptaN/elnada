@@ -1,7 +1,9 @@
 import 'package:dio/dio.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:logger/logger.dart';
 
 import 'api_error_model.dart';
+import 'firestore_error_handler.dart';
 
 class ApiErrorHandler {
   static final _logger = Logger(
@@ -27,6 +29,10 @@ class ApiErrorHandler {
       }
     } catch (e) {
       _logger.e('Error while logging error: $e', stackTrace: stackTrace);
+    }
+
+    if (error is FirebaseException) {
+      return FirestoreErrorHandler.handle(error);
     }
 
     if (error is DioException) {
