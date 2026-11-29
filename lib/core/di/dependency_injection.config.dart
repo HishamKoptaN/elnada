@@ -98,6 +98,7 @@ import '../../features/transactions_details/domain/usecases/transactions_details
     as _i179;
 import '../../features/transactions_details/present/bloc/transactions_details_bloc.dart'
     as _i529;
+import '../firestore/firestore_id_allocator.dart' as _i293;
 import '../networking/network_info.dart' as _i303;
 import 'api_module.dart' as _i804;
 import 'dio/api_module.dart' as _i158;
@@ -137,6 +138,9 @@ Future<_i174.GetIt> $initGetIt(
     () => _i303.NetworkInfoImpl(
       connectionChecker: gh<_i161.InternetConnection>(),
     ),
+  );
+  gh.lazySingleton<_i293.FirestoreIdAllocator>(
+    () => _i293.FirestoreIdAllocator(gh<_i974.FirebaseFirestore>()),
   );
   gh.singleton<_i804.AuthInterceptor>(
     () => _i804.AuthInterceptor(gh<_i804.TokenStorage>()),
