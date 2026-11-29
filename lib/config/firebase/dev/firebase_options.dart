@@ -18,29 +18,22 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyCDqAnNQcaxy31LhVGOR5yYgn8nGO7luGk',
-    appId: '1:138886686943:android:3fec89a1dfd57306d0a16a',
-    messagingSenderId: '138886686943',
-    projectId: 'abujena-dawajen-dev-dba46',
-    storageBucket: 'abujena-dawajen-dev-dba46.firebasestorage.app',
+    apiKey: 'AIzaSyAOV0jUXEgl0LPWvTarvAtQQNWODj2PT3c',
+    appId: '1:59179102896:android:92153a8639c003c4234175',
+    messagingSenderId: '59179102896',
+    projectId: 'abujena-dawajen-dev-676ae',
+    storageBucket: 'abujena-dawajen-dev-676ae.firebasestorage.app',
   );
 
   static const FirebaseOptions windows = FirebaseOptions(
-    apiKey: 'AIzaSyAlObUhG71c_fxb-bOkJJR3ogDbDh1Mw5Y',
-    appId: '1:138886686943:web:7d96f0a57e3650e1d0a16a',
-    messagingSenderId: '138886686943',
-    projectId: 'abujena-dawajen-dev-dba46',
-    authDomain: 'abujena-dawajen-dev-dba46.firebaseapp.com',
-    storageBucket: 'abujena-dawajen-dev-dba46.firebasestorage.app',
+    apiKey: 'AIzaSyARPJzCXjIiFMUIQ42oPY2nEbFLjS2c0cw',
+    appId: '1:59179102896:web:baa80cebcb5b8c4d234175',
+    messagingSenderId: '59179102896',
+    projectId: 'abujena-dawajen-dev-676ae',
+    authDomain: 'abujena-dawajen-dev-676ae.firebaseapp.com',
+    storageBucket: 'abujena-dawajen-dev-676ae.firebasestorage.app',
+    measurementId: 'G-E6PPMLTJLQ',
   );
 
-  static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyAlObUhG71c_fxb-bOkJJR3ogDbDh1Mw5Y',
-    appId: '1:138886686943:web:40aa979fac2eb5d4d0a16a',
-    messagingSenderId: '138886686943',
-    projectId: 'abujena-dawajen-dev-dba46',
-    authDomain: 'abujena-dawajen-dev-dba46.firebaseapp.com',
-    storageBucket: 'abujena-dawajen-dev-dba46.firebasestorage.app',
-    measurementId: 'G-VWY7R5L170',
-  );
+  static const FirebaseOptions web = windows;
 }

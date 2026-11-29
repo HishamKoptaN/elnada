@@ -1,13 +1,13 @@
 {
   "project_info": {
-    "project_number": "138886686943",
-    "project_id": "abujena-dawajen-dev-dba46",
-    "storage_bucket": "abujena-dawajen-dev-dba46.firebasestorage.app"
+    "project_number": "59179102896",
+    "project_id": "abujena-dawajen-dev-676ae",
+    "storage_bucket": "abujena-dawajen-dev-676ae.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:138886686943:android:c2f4ae355e1277b5d0a16a",
+        "mobilesdk_app_id": "1:59179102896:android:92153a8639c003c4234175",
         "android_client_info": {
           "package_name": "com.abujena.dawajen.dev"
         }
@@ -15,7 +15,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyCDqAnNQcaxy31LhVGOR5yYgn8nGO7luGk"
+          "current_key": "AIzaSyAOV0jUXEgl0LPWvTarvAtQQNWODj2PT3c"
         }
       ],
       "services": {

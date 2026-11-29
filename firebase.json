@@ -1,1 +1,23 @@
-{"flutter":{"platforms":{"android":{"default":{"projectId":"abujena-dawajen-dev-dba46","appId":"1:138886686943:android:3fec89a1dfd57306d0a16a","fileOutput":"android/app/google-services.json"}},"dart":{"lib/firebase_options.dart":{"projectId":"abujena-dawajen-dev-dba46","configurations":{"android":"1:138886686943:android:3fec89a1dfd57306d0a16a","ios":"1:138886686943:ios:610dd344e7ff7bfad0a16a","macos":"1:138886686943:ios:610dd344e7ff7bfad0a16a","web":"1:138886686943:web:40aa979fac2eb5d4d0a16a","windows":"1:138886686943:web:7d96f0a57e3650e1d0a16a"}}}}}}
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "abujena-dawajen-dev-676ae",
+          "appId": "1:59179102896:android:92153a8639c003c4234175",
+          "fileOutput": "android/app/src/dev/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/config/firebase/dev/firebase_options.dart": {
+          "projectId": "abujena-dawajen-dev-676ae",
+          "configurations": {
+            "android": "1:59179102896:android:92153a8639c003c4234175",
+            "web": "1:59179102896:web:baa80cebcb5b8c4d234175",
+            "windows": "1:59179102896:web:baa80cebcb5b8c4d234175"
+          }
+        }
+      }
+    }
+  }
+}
