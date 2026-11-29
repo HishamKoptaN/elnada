@@ -8,7 +8,7 @@ import '../../domain/entities/customer_daily_report_details_res_entity.dart';
 import '../../domain/entities/customer_daily_reports_res_entity.dart';
 import '../../domain/entities/customer_statement_res_entity.dart';
 import '../../domain/repo/customers_repo.dart';
-import '../datasources/customers_api.dart';
+import '../datasources/customers_firestore.dart';
 import '../mappers/customer_daily_report_details_res_mapper.dart';
 import '../mappers/customer_daily_reports_res_mapper.dart';
 import 'package:intl/intl.dart';
@@ -17,8 +17,8 @@ import '../mappers/customer_statement_res_mapper.dart';
 
 @Singleton(as: CustomersRepo)
 class CustomersRepoImpl implements CustomersRepo {
-  CustomersRepoImpl(this.customersApi);
-  final CustomersApi customersApi;
+  CustomersRepoImpl(this.customersDataSource);
+  final CustomersFirestoreDataSource customersDataSource;
 
   @override
   Future<ApiResult<CustomersResEntity>> getCustomers({
@@ -26,7 +26,7 @@ class CustomersRepoImpl implements CustomersRepo {
     String? query,
   }) async {
     try {
-      final res = await customersApi.getCustomers(
+      final res = await customersDataSource.getCustomers(
         date: DateFormat('yyyy-MM-dd').format(selectedDate),
         query: query,
       );
@@ -45,7 +45,7 @@ class CustomersRepoImpl implements CustomersRepo {
   Future<ApiResult<CustomerDailyReportDetailsResEntity>>
   getCustomerDailyReport({required int id}) async {
     try {
-      final res = await customersApi.getCustomerDailyReport(id: id);
+      final res = await customersDataSource.getCustomerDailyReport(id: id);
       return ApiResult.success(data: res.toEntity());
     } catch (error, stackTrace) {
       return ApiResult.failure(
@@ -61,7 +61,7 @@ class CustomersRepoImpl implements CustomersRepo {
   Future<ApiResult<CustomerStatementReportResEntity>>
   getCustomerDailyReportStatement({required int id, int? days}) async {
     try {
-      final res = await customersApi.getCustomerDailyReportStatement(
+      final res = await customersDataSource.getCustomerDailyReportStatement(
         id: id,
         days: days,
       );
@@ -81,7 +81,7 @@ class CustomersRepoImpl implements CustomersRepo {
     required CreateCustomerReqEntity createCustomerReq,
   }) async {
     try {
-      final res = await customersApi.create(
+      final res = await customersDataSource.create(
         createCustomer: CreateCustomerModel.fromEntity(
           entity: createCustomerReq,
         ),
