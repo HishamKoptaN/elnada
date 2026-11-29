@@ -10,7 +10,6 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'package:cloud_firestore/cloud_firestore.dart' as _i974;
-import 'package:dio/dio.dart' as _i361;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart' as _i558;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
@@ -18,7 +17,6 @@ import 'package:internet_connection_checker_plus/internet_connection_checker_plu
     as _i161;
 import 'package:shared_preferences/shared_preferences.dart' as _i460;
 
-import '../../config/env.dart' as _i557;
 import '../../features/customers/data/datasources/customers_firestore.dart'
     as _i114;
 import '../../features/customers/data/repo_impl/customers_repo_impl.dart'
@@ -102,9 +100,6 @@ import '../../features/transactions_details/present/bloc/transactions_details_bl
     as _i529;
 import '../firestore/firestore_id_allocator.dart' as _i293;
 import '../networking/network_info.dart' as _i303;
-import 'api_module.dart' as _i804;
-import 'dio/api_module.dart' as _i158;
-import 'dio/dio_module.dart' as _i374;
 import 'firestore_module.dart' as _i431;
 import 'injection_module.dart' as _i212;
 
@@ -116,26 +111,16 @@ Future<_i174.GetIt> $initGetIt(
 }) async {
   final gh = _i526.GetItHelper(getIt, environment, environmentFilter);
   final injectionModule = _$InjectionModule();
-  final apiModule = _$ApiModule();
   final firestoreModule = _$FirestoreModule();
-  final dioModule = _$DioModule();
   await gh.factoryAsync<_i460.SharedPreferencesAsync>(
     () => injectionModule.prefs,
     preResolve: true,
   );
-  gh.singleton<_i804.LoggingInterceptor>(() => _i804.LoggingInterceptor());
-  gh.singleton<_i557.Env>(() => apiModule.config);
-  gh.singleton<_i158.LoggingInterceptor>(() => _i158.LoggingInterceptor());
   gh.singleton<_i161.InternetConnection>(
     () => injectionModule.connectionChecker,
   );
   gh.singleton<_i558.FlutterSecureStorage>(() => injectionModule.secureStorage);
-  gh.lazySingleton<_i804.TokenStorage>(() => _i804.TokenStorage());
-  gh.lazySingleton<_i158.TokenStorage>(() => _i158.TokenStorage());
   gh.lazySingleton<_i974.FirebaseFirestore>(() => firestoreModule.firestore);
-  gh.singleton<_i158.AuthInterceptor>(
-    () => _i158.AuthInterceptor(gh<_i158.TokenStorage>()),
-  );
   gh.singleton<_i481.TransactionsDetailsFirestoreDataSource>(
     () => _i481.TransactionsDetailsFirestoreDataSource(
       gh<_i974.FirebaseFirestore>(),
@@ -154,9 +139,6 @@ Future<_i174.GetIt> $initGetIt(
   gh.lazySingleton<_i293.FirestoreIdAllocator>(
     () => _i293.FirestoreIdAllocator(gh<_i974.FirebaseFirestore>()),
   );
-  gh.singleton<_i804.AuthInterceptor>(
-    () => _i804.AuthInterceptor(gh<_i804.TokenStorage>()),
-  );
   gh.singleton<_i179.TransactionsDetailsUseCases>(
     () =>
         _i179.TransactionsDetailsUseCases(gh<_i525.TransactionsDetailsRepo>()),
@@ -165,12 +147,6 @@ Future<_i174.GetIt> $initGetIt(
     () => _i114.CustomersFirestoreDataSource(
       gh<_i974.FirebaseFirestore>(),
       gh<_i293.FirestoreIdAllocator>(),
-    ),
-  );
-  gh.singleton<_i361.Dio>(
-    () => dioModule.dio(
-      gh<_i158.AuthInterceptor>(),
-      gh<_i158.LoggingInterceptor>(),
     ),
   );
   gh.singleton<_i604.DailyCollectionsFirestoreDataSource>(
@@ -321,8 +297,4 @@ Future<_i174.GetIt> $initGetIt(
 
 class _$InjectionModule extends _i212.InjectionModule {}
 
-class _$ApiModule extends _i158.ApiModule {}
-
 class _$FirestoreModule extends _i431.FirestoreModule {}
-
-class _$DioModule extends _i374.DioModule {}
