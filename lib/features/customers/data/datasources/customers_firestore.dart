@@ -3,6 +3,7 @@ import 'package:injectable/injectable.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../core/firestore/firestore_collections.dart';
+import '../../../../core/firestore/firestore_decoder.dart';
 import '../../../../core/firestore/firestore_id_allocator.dart';
 import '../models/create_customer_req_model.dart';
 import '../models/customer_daily_report_res_model.dart';
@@ -77,5 +78,20 @@ class CustomersFirestoreDataSource {
       totalCollections: 0,
       closingBalance: 0,
     );
+  }
+
+  /// يحدّث تصنيف عميل موجود ويعيد مستند العميل المحدَّث.
+  Future<CustomerModel> updateCategory({
+    required int id,
+    required String category,
+  }) async {
+    final ref = _firestore
+        .collection(FirestoreCollections.customers)
+        .doc(id.toString());
+    await ref.update({
+      'category': category,
+      'updated_at': DateTime.now().toIso8601String(),
+    });
+    return CustomerModel.fromJson(FirestoreDecoder.document(await ref.get()));
   }
 }

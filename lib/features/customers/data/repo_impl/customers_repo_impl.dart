@@ -96,4 +96,25 @@ class CustomersRepoImpl implements CustomersRepo {
       );
     }
   }
+
+  @override
+  Future<ApiResult<CustomerEntity>> updateCategory({
+    required int id,
+    required String category,
+  }) async {
+    try {
+      final customer = await customersDataSource.updateCategory(
+        id: id,
+        category: category,
+      );
+      return ApiResult.success(data: customer.toEntity());
+    } catch (error, stackTrace) {
+      return ApiResult.failure(
+        apiErrorModel: ApiErrorHandler.handle(
+          error: error,
+          stackTrace: stackTrace,
+        ),
+      );
+    }
+  }
 }
