@@ -147,38 +147,75 @@ class PricesWidget extends StatelessWidget {
                       ),
                       content: ConstrainedBox(
                         constraints: BoxConstraints(
-                          maxHeight: MediaQuery.of(context).size.height * 0.2,
+                          maxHeight: MediaQuery.of(context).size.height * 0.3,
                         ),
                         child: SingleChildScrollView(
-                          child: SizedBox(
-                            height: 50.h,
-                            child: TextFormField(
-                              cursorHeight: 20.h,
-                              initialValue:
-                                  productPrice.productDailyprice?.price
-                                      ?.toString() ??
-                                  '',
-                              keyboardType: TextInputType.number,
-                              inputFormatters: [
-                                FilteringTextInputFormatter.digitsOnly,
-                              ],
-                              decoration: InputDecoration(
-                                labelText: 'السعر',
-                                border: const OutlineInputBorder(),
-                                labelStyle: TextStyle(fontSize: 18.sp),
-                              ),
-                              onChanged: (v) {
-                                getIt<ProductsBloc>().add(
-                                  ProductsEvent.dataChanged(
-                                    updateProductPriceReq: state
-                                        .updateProductPriceReq
-                                        .copyWith(
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              SizedBox(
+                                height: 50.h,
+                                child: TextFormField(
+                                  cursorHeight: 20.h,
+                                  initialValue:
+                                      productPrice.productDailyprice?.price
+                                          ?.toString() ??
+                                      '',
+                                  keyboardType: TextInputType.number,
+                                  inputFormatters: [
+                                    FilteringTextInputFormatter.digitsOnly,
+                                  ],
+                                  decoration: InputDecoration(
+                                    labelText: 'السعر',
+                                    border: const OutlineInputBorder(),
+                                    labelStyle: TextStyle(fontSize: 18.sp),
+                                  ),
+                                  onChanged: (v) {
+                                    getIt<ProductsBloc>().add(
+                                      ProductsEvent.dataChanged(
+                                        updateProductPriceReq: state
+                                            .updateProductPriceReq
+                                            .copyWith(
                                           price: GenericFormzInput.dirty(v),
                                         ),
+                                      ),
+                                    );
+                                  },
+                                ),
+                              ),
+                              SizedBox(height: 8.h),
+                              SizedBox(
+                                height: 50.h,
+                                child: TextFormField(
+                                  cursorHeight: 20.h,
+                                  initialValue: productPrice
+                                          .productDailyprice?.segmentPrice
+                                          ?.toString() ??
+                                      '',
+                                  keyboardType: TextInputType.number,
+                                  inputFormatters: [
+                                    FilteringTextInputFormatter.digitsOnly,
+                                  ],
+                                  decoration: InputDecoration(
+                                    labelText: 'سعر القطاعي',
+                                    border: const OutlineInputBorder(),
+                                    labelStyle: TextStyle(fontSize: 18.sp),
                                   ),
-                                );
-                              },
-                            ),
+                                  onChanged: (v) {
+                                    getIt<ProductsBloc>().add(
+                                      ProductsEvent.dataChanged(
+                                        updateProductPriceReq: state
+                                            .updateProductPriceReq
+                                            .copyWith(
+                                          segmentPrice:
+                                              GenericFormzInput.dirty(v),
+                                        ),
+                                      ),
+                                    );
+                                  },
+                                ),
+                              ),
+                            ],
                           ),
                         ),
                       ),
