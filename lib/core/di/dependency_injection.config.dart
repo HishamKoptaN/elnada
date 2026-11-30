@@ -17,6 +17,14 @@ import 'package:internet_connection_checker_plus/internet_connection_checker_plu
     as _i161;
 import 'package:shared_preferences/shared_preferences.dart' as _i460;
 
+import '../../features/customer_account/data/datasources/customer_account_firestore.dart'
+    as _i80;
+import '../../features/customer_account/data/repo_impl/customer_account_repo_impl.dart'
+    as _i46;
+import '../../features/customer_account/domain/repo/customer_account_repo.dart'
+    as _i250;
+import '../../features/customer_account/domain/usecases/customer_account_use_cases.dart'
+    as _i536;
 import '../../features/customers/data/datasources/customers_firestore.dart'
     as _i114;
 import '../../features/customers/data/repo_impl/customers_repo_impl.dart'
@@ -121,6 +129,10 @@ Future<_i174.GetIt> $initGetIt(
   );
   gh.singleton<_i558.FlutterSecureStorage>(() => injectionModule.secureStorage);
   gh.lazySingleton<_i974.FirebaseFirestore>(() => firestoreModule.firestore);
+  gh.singleton<_i80.CustomerAccountFirestoreDataSource>(
+    () =>
+        _i80.CustomerAccountFirestoreDataSource(gh<_i974.FirebaseFirestore>()),
+  );
   gh.singleton<_i481.TransactionsDetailsFirestoreDataSource>(
     () => _i481.TransactionsDetailsFirestoreDataSource(
       gh<_i974.FirebaseFirestore>(),
@@ -135,6 +147,14 @@ Future<_i174.GetIt> $initGetIt(
     () => _i303.NetworkInfoImpl(
       connectionChecker: gh<_i161.InternetConnection>(),
     ),
+  );
+  gh.singleton<_i250.CustomerAccountRepo>(
+    () => _i46.CustomerAccountRepoImpl(
+      gh<_i80.CustomerAccountFirestoreDataSource>(),
+    ),
+  );
+  gh.singleton<_i536.CustomerAccountUseCases>(
+    () => _i536.CustomerAccountUseCases(gh<_i250.CustomerAccountRepo>()),
   );
   gh.lazySingleton<_i293.FirestoreIdAllocator>(
     () => _i293.FirestoreIdAllocator(gh<_i974.FirebaseFirestore>()),
