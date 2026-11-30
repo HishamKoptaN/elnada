@@ -25,6 +25,8 @@ import '../../features/customer_account/domain/repo/customer_account_repo.dart'
     as _i250;
 import '../../features/customer_account/domain/usecases/customer_account_use_cases.dart'
     as _i536;
+import '../../features/customer_account/present/bloc/customer_account_bloc.dart'
+    as _i568;
 import '../../features/customers/data/datasources/customers_firestore.dart'
     as _i114;
 import '../../features/customers/data/repo_impl/customers_repo_impl.dart'
@@ -155,6 +157,9 @@ Future<_i174.GetIt> $initGetIt(
   );
   gh.singleton<_i536.CustomerAccountUseCases>(
     () => _i536.CustomerAccountUseCases(gh<_i250.CustomerAccountRepo>()),
+  );
+  gh.singleton<_i568.CustomerAccountBloc>(
+    () => _i568.CustomerAccountBloc(gh<_i536.CustomerAccountUseCases>()),
   );
   gh.lazySingleton<_i293.FirestoreIdAllocator>(
     () => _i293.FirestoreIdAllocator(gh<_i974.FirebaseFirestore>()),
