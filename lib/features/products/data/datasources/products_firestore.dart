@@ -28,6 +28,7 @@ class ProductsFirestoreDataSource {
       'id': id,
       'product_id': updateProductPriceReq.productId,
       'price': updateProductPriceReq.price,
+      'segment_price': updateProductPriceReq.segmentPrice,
       'date': date,
       'created_at': now,
       'updated_at': now,
@@ -36,6 +37,7 @@ class ProductsFirestoreDataSource {
       id: id,
       productId: updateProductPriceReq.productId,
       price: updateProductPriceReq.price,
+      segmentPrice: updateProductPriceReq.segmentPrice,
       createdAt: now,
       updatedAt: now,
     );
