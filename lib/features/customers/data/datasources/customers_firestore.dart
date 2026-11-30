@@ -58,6 +58,7 @@ class CustomersFirestoreDataSource {
       'number': createCustomer.number,
       'name': createCustomer.name,
       'phone': '',
+      'category': createCustomer.category,
       'created_at': now,
       'updated_at': now,
     });
