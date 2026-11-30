@@ -23,8 +23,9 @@ class DailyTransactionsFirestoreDataSource {
     required CreateDailyTransactionReqModel createDailyTransactionReqModel,
   }) async {
     final date = OperationValues.day(createDailyTransactionReqModel.date);
-    final price = await OperationPrice.forDay(
+    final price = await OperationPrice.forCustomer(
       _db,
+      createDailyTransactionReqModel.customerId,
       createDailyTransactionReqModel.productId,
       date,
     );

@@ -32,7 +32,12 @@ class DailyTransactionsUpdater {
     final productId = rows.isEmpty
         ? 0
         : ((rows.first as Map)['product_id'] as num).toInt();
-    final price = await OperationPrice.forDay(db, productId, date);
+    final price = await OperationPrice.forCustomer(
+      db,
+      model.customerId,
+      productId,
+      date,
+    );
     final total = OperationValues.total(model.weight, price, model.discount);
     await doc.reference.update({
       'cage': model.cage,
