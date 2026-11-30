@@ -22,20 +22,23 @@ class CustomerAccountBloc
           emit(const CustomerAccountState.loading());
           final result = await _useCases.getStatement(customerId);
           await result.when(
-            success: (account) => emit(
-              CustomerAccountState.loaded(
-                account: account ??
-                    const CustomerAccountEntity(
-                      customerId: 0,
-                      entries: [],
-                      netBalance: 0,
-                      totalSales: 0,
-                      totalPayments: 0,
-                    ),
-              ),
-            ),
-            failure: (error) =>
-                emit(CustomerAccountState.failure(apiErrorModel: error)),
+            success: (account) async {
+              emit(
+                CustomerAccountState.loaded(
+                  account: account ??
+                      const CustomerAccountEntity(
+                        customerId: 0,
+                        entries: [],
+                        netBalance: 0,
+                        totalSales: 0,
+                        totalPayments: 0,
+                      ),
+                ),
+              );
+            },
+            failure: (error) async {
+              emit(CustomerAccountState.failure(apiErrorModel: error));
+            },
           );
         },
       );
