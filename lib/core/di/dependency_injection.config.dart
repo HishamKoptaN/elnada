@@ -38,6 +38,8 @@ import '../../features/customers/present/blocs/bloc/customers_bloc.dart'
     as _i273;
 import '../../features/customers/present/blocs/create_customer_bloc/create_customer_bloc.dart'
     as _i1047;
+import '../../features/customers/present/blocs/update_customer_category_bloc/update_customer_category_bloc.dart'
+    as _i678;
 import '../../features/daily_collections/data/datasources/daily_collections_firestore.dart'
     as _i604;
 import '../../features/daily_collections/data/repo_impl/daily_collections_repo_impl.dart'
@@ -280,6 +282,9 @@ Future<_i174.GetIt> $initGetIt(
       gh<_i243.DailyCollectionsUseCases>(),
       gh<_i273.CustomersBloc>(),
     ),
+  );
+  gh.singleton<_i678.UpdateCustomerCategoryBloc>(
+    () => _i678.UpdateCustomerCategoryBloc(gh<_i353.CustomersUseCases>()),
   );
   gh.singleton<_i1068.PriceDiscountBloc>(
     () => _i1068.PriceDiscountBloc(
