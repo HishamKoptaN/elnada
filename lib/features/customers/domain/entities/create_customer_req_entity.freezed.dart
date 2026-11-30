@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$CreateCustomerReqEntity {
 
- GenericFormzInput<String>? get name; GenericFormzInput<String>? get number;@JsonKey(includeIfNull: false) FormzSubmissionStatus? get formzSubmissionStatus;
+ GenericFormzInput<String>? get name; GenericFormzInput<String>? get number; String? get category;@JsonKey(includeIfNull: false) FormzSubmissionStatus? get formzSubmissionStatus;
 /// Create a copy of CreateCustomerReqEntity
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $CreateCustomerReqEntityCopyWith<CreateCustomerReqEntity> get copyWith => _$Crea
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CreateCustomerReqEntity&&(identical(other.name, name) || other.name == name)&&(identical(other.number, number) || other.number == number)&&(identical(other.formzSubmissionStatus, formzSubmissionStatus) || other.formzSubmissionStatus == formzSubmissionStatus));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CreateCustomerReqEntity&&(identical(other.name, name) || other.name == name)&&(identical(other.number, number) || other.number == number)&&(identical(other.category, category) || other.category == category)&&(identical(other.formzSubmissionStatus, formzSubmissionStatus) || other.formzSubmissionStatus == formzSubmissionStatus));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,name,number,formzSubmissionStatus);
+int get hashCode => Object.hash(runtimeType,name,number,category,formzSubmissionStatus);
 
 @override
 String toString() {
-  return 'CreateCustomerReqEntity(name: $name, number: $number, formzSubmissionStatus: $formzSubmissionStatus)';
+  return 'CreateCustomerReqEntity(name: $name, number: $number, category: $category, formzSubmissionStatus: $formzSubmissionStatus)';
 }
 
 
@@ -45,7 +45,7 @@ abstract mixin class $CreateCustomerReqEntityCopyWith<$Res>  {
   factory $CreateCustomerReqEntityCopyWith(CreateCustomerReqEntity value, $Res Function(CreateCustomerReqEntity) _then) = _$CreateCustomerReqEntityCopyWithImpl;
 @useResult
 $Res call({
- GenericFormzInput<String>? name, GenericFormzInput<String>? number,@JsonKey(includeIfNull: false) FormzSubmissionStatus? formzSubmissionStatus
+ GenericFormzInput<String>? name, GenericFormzInput<String>? number, String? category,@JsonKey(includeIfNull: false) FormzSubmissionStatus? formzSubmissionStatus
 });
 
 
@@ -62,11 +62,12 @@ class _$CreateCustomerReqEntityCopyWithImpl<$Res>
 
 /// Create a copy of CreateCustomerReqEntity
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? name = freezed,Object? number = freezed,Object? formzSubmissionStatus = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? name = freezed,Object? number = freezed,Object? category = freezed,Object? formzSubmissionStatus = freezed,}) {
   return _then(_self.copyWith(
 name: freezed == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as GenericFormzInput<String>?,number: freezed == number ? _self.number : number // ignore: cast_nullable_to_non_nullable
-as GenericFormzInput<String>?,formzSubmissionStatus: freezed == formzSubmissionStatus ? _self.formzSubmissionStatus : formzSubmissionStatus // ignore: cast_nullable_to_non_nullable
+as GenericFormzInput<String>?,category: freezed == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
+as String?,formzSubmissionStatus: freezed == formzSubmissionStatus ? _self.formzSubmissionStatus : formzSubmissionStatus // ignore: cast_nullable_to_non_nullable
 as FormzSubmissionStatus?,
   ));
 }
@@ -152,10 +153,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( GenericFormzInput<String>? name,  GenericFormzInput<String>? number, @JsonKey(includeIfNull: false)  FormzSubmissionStatus? formzSubmissionStatus)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( GenericFormzInput<String>? name,  GenericFormzInput<String>? number,  String? category, @JsonKey(includeIfNull: false)  FormzSubmissionStatus? formzSubmissionStatus)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _CreateCustomerReqEntity() when $default != null:
-return $default(_that.name,_that.number,_that.formzSubmissionStatus);case _:
+return $default(_that.name,_that.number,_that.category,_that.formzSubmissionStatus);case _:
   return orElse();
 
 }
@@ -173,10 +174,10 @@ return $default(_that.name,_that.number,_that.formzSubmissionStatus);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( GenericFormzInput<String>? name,  GenericFormzInput<String>? number, @JsonKey(includeIfNull: false)  FormzSubmissionStatus? formzSubmissionStatus)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( GenericFormzInput<String>? name,  GenericFormzInput<String>? number,  String? category, @JsonKey(includeIfNull: false)  FormzSubmissionStatus? formzSubmissionStatus)  $default,) {final _that = this;
 switch (_that) {
 case _CreateCustomerReqEntity():
-return $default(_that.name,_that.number,_that.formzSubmissionStatus);case _:
+return $default(_that.name,_that.number,_that.category,_that.formzSubmissionStatus);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -193,10 +194,10 @@ return $default(_that.name,_that.number,_that.formzSubmissionStatus);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( GenericFormzInput<String>? name,  GenericFormzInput<String>? number, @JsonKey(includeIfNull: false)  FormzSubmissionStatus? formzSubmissionStatus)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( GenericFormzInput<String>? name,  GenericFormzInput<String>? number,  String? category, @JsonKey(includeIfNull: false)  FormzSubmissionStatus? formzSubmissionStatus)?  $default,) {final _that = this;
 switch (_that) {
 case _CreateCustomerReqEntity() when $default != null:
-return $default(_that.name,_that.number,_that.formzSubmissionStatus);case _:
+return $default(_that.name,_that.number,_that.category,_that.formzSubmissionStatus);case _:
   return null;
 
 }
@@ -208,11 +209,12 @@ return $default(_that.name,_that.number,_that.formzSubmissionStatus);case _:
 
 
 class _CreateCustomerReqEntity extends CreateCustomerReqEntity {
-  const _CreateCustomerReqEntity({this.name, this.number, @JsonKey(includeIfNull: false) this.formzSubmissionStatus}): super._();
+  const _CreateCustomerReqEntity({this.name, this.number, this.category, @JsonKey(includeIfNull: false) this.formzSubmissionStatus}): super._();
   
 
 @override final  GenericFormzInput<String>? name;
 @override final  GenericFormzInput<String>? number;
+@override final  String? category;
 @override@JsonKey(includeIfNull: false) final  FormzSubmissionStatus? formzSubmissionStatus;
 
 /// Create a copy of CreateCustomerReqEntity
@@ -225,16 +227,16 @@ _$CreateCustomerReqEntityCopyWith<_CreateCustomerReqEntity> get copyWith => __$C
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CreateCustomerReqEntity&&(identical(other.name, name) || other.name == name)&&(identical(other.number, number) || other.number == number)&&(identical(other.formzSubmissionStatus, formzSubmissionStatus) || other.formzSubmissionStatus == formzSubmissionStatus));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CreateCustomerReqEntity&&(identical(other.name, name) || other.name == name)&&(identical(other.number, number) || other.number == number)&&(identical(other.category, category) || other.category == category)&&(identical(other.formzSubmissionStatus, formzSubmissionStatus) || other.formzSubmissionStatus == formzSubmissionStatus));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,name,number,formzSubmissionStatus);
+int get hashCode => Object.hash(runtimeType,name,number,category,formzSubmissionStatus);
 
 @override
 String toString() {
-  return 'CreateCustomerReqEntity(name: $name, number: $number, formzSubmissionStatus: $formzSubmissionStatus)';
+  return 'CreateCustomerReqEntity(name: $name, number: $number, category: $category, formzSubmissionStatus: $formzSubmissionStatus)';
 }
 
 
@@ -245,7 +247,7 @@ abstract mixin class _$CreateCustomerReqEntityCopyWith<$Res> implements $CreateC
   factory _$CreateCustomerReqEntityCopyWith(_CreateCustomerReqEntity value, $Res Function(_CreateCustomerReqEntity) _then) = __$CreateCustomerReqEntityCopyWithImpl;
 @override @useResult
 $Res call({
- GenericFormzInput<String>? name, GenericFormzInput<String>? number,@JsonKey(includeIfNull: false) FormzSubmissionStatus? formzSubmissionStatus
+ GenericFormzInput<String>? name, GenericFormzInput<String>? number, String? category,@JsonKey(includeIfNull: false) FormzSubmissionStatus? formzSubmissionStatus
 });
 
 
@@ -262,11 +264,12 @@ class __$CreateCustomerReqEntityCopyWithImpl<$Res>
 
 /// Create a copy of CreateCustomerReqEntity
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? name = freezed,Object? number = freezed,Object? formzSubmissionStatus = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? name = freezed,Object? number = freezed,Object? category = freezed,Object? formzSubmissionStatus = freezed,}) {
   return _then(_CreateCustomerReqEntity(
 name: freezed == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as GenericFormzInput<String>?,number: freezed == number ? _self.number : number // ignore: cast_nullable_to_non_nullable
-as GenericFormzInput<String>?,formzSubmissionStatus: freezed == formzSubmissionStatus ? _self.formzSubmissionStatus : formzSubmissionStatus // ignore: cast_nullable_to_non_nullable
+as GenericFormzInput<String>?,category: freezed == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
+as String?,formzSubmissionStatus: freezed == formzSubmissionStatus ? _self.formzSubmissionStatus : formzSubmissionStatus // ignore: cast_nullable_to_non_nullable
 as FormzSubmissionStatus?,
   ));
 }

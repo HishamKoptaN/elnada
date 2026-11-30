@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$CreateCustomerModel {
 
-@JsonKey(name: 'name') String? get name;@JsonKey(name: 'number') int? get number;
+@JsonKey(name: 'name') String? get name;@JsonKey(name: 'number') int? get number;@JsonKey(name: 'category') String? get category;
 /// Create a copy of CreateCustomerModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $CreateCustomerModelCopyWith<CreateCustomerModel> get copyWith => _$CreateCustom
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CreateCustomerModel&&(identical(other.name, name) || other.name == name)&&(identical(other.number, number) || other.number == number));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CreateCustomerModel&&(identical(other.name, name) || other.name == name)&&(identical(other.number, number) || other.number == number)&&(identical(other.category, category) || other.category == category));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,name,number);
+int get hashCode => Object.hash(runtimeType,name,number,category);
 
 @override
 String toString() {
-  return 'CreateCustomerModel(name: $name, number: $number)';
+  return 'CreateCustomerModel(name: $name, number: $number, category: $category)';
 }
 
 
@@ -48,7 +48,7 @@ abstract mixin class $CreateCustomerModelCopyWith<$Res>  {
   factory $CreateCustomerModelCopyWith(CreateCustomerModel value, $Res Function(CreateCustomerModel) _then) = _$CreateCustomerModelCopyWithImpl;
 @useResult
 $Res call({
-@JsonKey(name: 'name') String? name,@JsonKey(name: 'number') int? number
+@JsonKey(name: 'name') String? name,@JsonKey(name: 'number') int? number,@JsonKey(name: 'category') String? category
 });
 
 
@@ -65,11 +65,12 @@ class _$CreateCustomerModelCopyWithImpl<$Res>
 
 /// Create a copy of CreateCustomerModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? name = freezed,Object? number = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? name = freezed,Object? number = freezed,Object? category = freezed,}) {
   return _then(_self.copyWith(
 name: freezed == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String?,number: freezed == number ? _self.number : number // ignore: cast_nullable_to_non_nullable
-as int?,
+as int?,category: freezed == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
@@ -154,10 +155,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: 'name')  String? name, @JsonKey(name: 'number')  int? number)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: 'name')  String? name, @JsonKey(name: 'number')  int? number, @JsonKey(name: 'category')  String? category)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _CreateCustomerModel() when $default != null:
-return $default(_that.name,_that.number);case _:
+return $default(_that.name,_that.number,_that.category);case _:
   return orElse();
 
 }
@@ -175,10 +176,10 @@ return $default(_that.name,_that.number);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: 'name')  String? name, @JsonKey(name: 'number')  int? number)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: 'name')  String? name, @JsonKey(name: 'number')  int? number, @JsonKey(name: 'category')  String? category)  $default,) {final _that = this;
 switch (_that) {
 case _CreateCustomerModel():
-return $default(_that.name,_that.number);case _:
+return $default(_that.name,_that.number,_that.category);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -195,10 +196,10 @@ return $default(_that.name,_that.number);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: 'name')  String? name, @JsonKey(name: 'number')  int? number)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: 'name')  String? name, @JsonKey(name: 'number')  int? number, @JsonKey(name: 'category')  String? category)?  $default,) {final _that = this;
 switch (_that) {
 case _CreateCustomerModel() when $default != null:
-return $default(_that.name,_that.number);case _:
+return $default(_that.name,_that.number,_that.category);case _:
   return null;
 
 }
@@ -210,11 +211,12 @@ return $default(_that.name,_that.number);case _:
 @JsonSerializable()
 
 class _CreateCustomerModel implements CreateCustomerModel {
-  const _CreateCustomerModel({@JsonKey(name: 'name') this.name, @JsonKey(name: 'number') this.number});
+  const _CreateCustomerModel({@JsonKey(name: 'name') this.name, @JsonKey(name: 'number') this.number, @JsonKey(name: 'category') this.category});
   factory _CreateCustomerModel.fromJson(Map<String, dynamic> json) => _$CreateCustomerModelFromJson(json);
 
 @override@JsonKey(name: 'name') final  String? name;
 @override@JsonKey(name: 'number') final  int? number;
+@override@JsonKey(name: 'category') final  String? category;
 
 /// Create a copy of CreateCustomerModel
 /// with the given fields replaced by the non-null parameter values.
@@ -229,16 +231,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CreateCustomerModel&&(identical(other.name, name) || other.name == name)&&(identical(other.number, number) || other.number == number));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CreateCustomerModel&&(identical(other.name, name) || other.name == name)&&(identical(other.number, number) || other.number == number)&&(identical(other.category, category) || other.category == category));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,name,number);
+int get hashCode => Object.hash(runtimeType,name,number,category);
 
 @override
 String toString() {
-  return 'CreateCustomerModel(name: $name, number: $number)';
+  return 'CreateCustomerModel(name: $name, number: $number, category: $category)';
 }
 
 
@@ -249,7 +251,7 @@ abstract mixin class _$CreateCustomerModelCopyWith<$Res> implements $CreateCusto
   factory _$CreateCustomerModelCopyWith(_CreateCustomerModel value, $Res Function(_CreateCustomerModel) _then) = __$CreateCustomerModelCopyWithImpl;
 @override @useResult
 $Res call({
-@JsonKey(name: 'name') String? name,@JsonKey(name: 'number') int? number
+@JsonKey(name: 'name') String? name,@JsonKey(name: 'number') int? number,@JsonKey(name: 'category') String? category
 });
 
 
@@ -266,11 +268,12 @@ class __$CreateCustomerModelCopyWithImpl<$Res>
 
 /// Create a copy of CreateCustomerModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? name = freezed,Object? number = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? name = freezed,Object? number = freezed,Object? category = freezed,}) {
   return _then(_CreateCustomerModel(
 name: freezed == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String?,number: freezed == number ? _self.number : number // ignore: cast_nullable_to_non_nullable
-as int?,
+as int?,category: freezed == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
