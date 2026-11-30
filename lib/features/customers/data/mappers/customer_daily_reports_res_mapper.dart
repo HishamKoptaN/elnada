@@ -1,4 +1,5 @@
 import '../../../daily_orders/domain/entities/daily_product_order_entity.dart';
+import '../../domain/entities/customer_category.dart';
 import '../../../price_discount/data/mappers/price_discount_mapper.dart';
 import '../../domain/entities/customer_daily_reports_res_entity.dart';
 import '../models/customer_daily_reports_res_model.dart';
@@ -39,6 +40,7 @@ extension CustomerMapper on CustomerModel {
       number: number.toString(),
       name: name ?? '',
       phone: phone ?? '',
+      category: CustomerCategory.normalize(category),
     );
   }
 }
@@ -59,6 +61,7 @@ extension ProductDailyPriceMapper on ProductDailyPriceModel {
       id: id ?? 0,
       productId: productId ?? 0,
       price: price.toString(),
+      segmentPrice: segmentPrice?.toString() ?? '',
     );
   }
 }

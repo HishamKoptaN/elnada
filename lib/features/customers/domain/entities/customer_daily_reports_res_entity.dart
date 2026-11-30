@@ -40,6 +40,7 @@ abstract class CustomerEntity with _$CustomerEntity {
     String? number,
     String? name,
     String? phone,
+    String? category,
   }) = _CustomerEntity;
   factory CustomerEntity.fromJson(Map<String, Object?> json) =>
       _$CustomerEntityFromJson(json);
@@ -60,6 +61,7 @@ abstract class ProductDailyPriceEntity with _$ProductDailyPriceEntity {
   const factory ProductDailyPriceEntity({
     int? id,
     String? price,
+    String? segmentPrice,
     int? productId,
     String? createdAt,
     String? updatedAt,

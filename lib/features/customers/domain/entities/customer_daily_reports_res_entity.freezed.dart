@@ -643,7 +643,7 @@ $CustomerEntityCopyWith<$Res>? get customer {
 /// @nodoc
 mixin _$CustomerEntity {
 
- int? get id; String? get number; String? get name; String? get phone;
+ int? get id; String? get number; String? get name; String? get phone; String? get category;
 /// Create a copy of CustomerEntity
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -656,16 +656,16 @@ $CustomerEntityCopyWith<CustomerEntity> get copyWith => _$CustomerEntityCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomerEntity&&(identical(other.id, id) || other.id == id)&&(identical(other.number, number) || other.number == number)&&(identical(other.name, name) || other.name == name)&&(identical(other.phone, phone) || other.phone == phone));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomerEntity&&(identical(other.id, id) || other.id == id)&&(identical(other.number, number) || other.number == number)&&(identical(other.name, name) || other.name == name)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.category, category) || other.category == category));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,number,name,phone);
+int get hashCode => Object.hash(runtimeType,id,number,name,phone,category);
 
 @override
 String toString() {
-  return 'CustomerEntity(id: $id, number: $number, name: $name, phone: $phone)';
+  return 'CustomerEntity(id: $id, number: $number, name: $name, phone: $phone, category: $category)';
 }
 
 
@@ -676,7 +676,7 @@ abstract mixin class $CustomerEntityCopyWith<$Res>  {
   factory $CustomerEntityCopyWith(CustomerEntity value, $Res Function(CustomerEntity) _then) = _$CustomerEntityCopyWithImpl;
 @useResult
 $Res call({
- int? id, String? number, String? name, String? phone
+ int? id, String? number, String? name, String? phone, String? category
 });
 
 
@@ -693,12 +693,13 @@ class _$CustomerEntityCopyWithImpl<$Res>
 
 /// Create a copy of CustomerEntity
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = freezed,Object? number = freezed,Object? name = freezed,Object? phone = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = freezed,Object? number = freezed,Object? name = freezed,Object? phone = freezed,Object? category = freezed,}) {
   return _then(_self.copyWith(
 id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int?,number: freezed == number ? _self.number : number // ignore: cast_nullable_to_non_nullable
 as String?,name: freezed == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String?,phone: freezed == phone ? _self.phone : phone // ignore: cast_nullable_to_non_nullable
+as String?,category: freezed == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }
@@ -784,10 +785,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int? id,  String? number,  String? name,  String? phone)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int? id,  String? number,  String? name,  String? phone,  String? category)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _CustomerEntity() when $default != null:
-return $default(_that.id,_that.number,_that.name,_that.phone);case _:
+return $default(_that.id,_that.number,_that.name,_that.phone,_that.category);case _:
   return orElse();
 
 }
@@ -805,10 +806,10 @@ return $default(_that.id,_that.number,_that.name,_that.phone);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int? id,  String? number,  String? name,  String? phone)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int? id,  String? number,  String? name,  String? phone,  String? category)  $default,) {final _that = this;
 switch (_that) {
 case _CustomerEntity():
-return $default(_that.id,_that.number,_that.name,_that.phone);case _:
+return $default(_that.id,_that.number,_that.name,_that.phone,_that.category);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -825,10 +826,10 @@ return $default(_that.id,_that.number,_that.name,_that.phone);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int? id,  String? number,  String? name,  String? phone)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int? id,  String? number,  String? name,  String? phone,  String? category)?  $default,) {final _that = this;
 switch (_that) {
 case _CustomerEntity() when $default != null:
-return $default(_that.id,_that.number,_that.name,_that.phone);case _:
+return $default(_that.id,_that.number,_that.name,_that.phone,_that.category);case _:
   return null;
 
 }
@@ -840,13 +841,14 @@ return $default(_that.id,_that.number,_that.name,_that.phone);case _:
 @JsonSerializable()
 
 class _CustomerEntity implements CustomerEntity {
-  const _CustomerEntity({this.id, this.number, this.name, this.phone});
+  const _CustomerEntity({this.id, this.number, this.name, this.phone, this.category});
   factory _CustomerEntity.fromJson(Map<String, dynamic> json) => _$CustomerEntityFromJson(json);
 
 @override final  int? id;
 @override final  String? number;
 @override final  String? name;
 @override final  String? phone;
+@override final  String? category;
 
 /// Create a copy of CustomerEntity
 /// with the given fields replaced by the non-null parameter values.
@@ -861,16 +863,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CustomerEntity&&(identical(other.id, id) || other.id == id)&&(identical(other.number, number) || other.number == number)&&(identical(other.name, name) || other.name == name)&&(identical(other.phone, phone) || other.phone == phone));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CustomerEntity&&(identical(other.id, id) || other.id == id)&&(identical(other.number, number) || other.number == number)&&(identical(other.name, name) || other.name == name)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.category, category) || other.category == category));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,number,name,phone);
+int get hashCode => Object.hash(runtimeType,id,number,name,phone,category);
 
 @override
 String toString() {
-  return 'CustomerEntity(id: $id, number: $number, name: $name, phone: $phone)';
+  return 'CustomerEntity(id: $id, number: $number, name: $name, phone: $phone, category: $category)';
 }
 
 
@@ -881,7 +883,7 @@ abstract mixin class _$CustomerEntityCopyWith<$Res> implements $CustomerEntityCo
   factory _$CustomerEntityCopyWith(_CustomerEntity value, $Res Function(_CustomerEntity) _then) = __$CustomerEntityCopyWithImpl;
 @override @useResult
 $Res call({
- int? id, String? number, String? name, String? phone
+ int? id, String? number, String? name, String? phone, String? category
 });
 
 
@@ -898,12 +900,13 @@ class __$CustomerEntityCopyWithImpl<$Res>
 
 /// Create a copy of CustomerEntity
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = freezed,Object? number = freezed,Object? name = freezed,Object? phone = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = freezed,Object? number = freezed,Object? name = freezed,Object? phone = freezed,Object? category = freezed,}) {
   return _then(_CustomerEntity(
 id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int?,number: freezed == number ? _self.number : number // ignore: cast_nullable_to_non_nullable
 as String?,name: freezed == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String?,phone: freezed == phone ? _self.phone : phone // ignore: cast_nullable_to_non_nullable
+as String?,category: freezed == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }
@@ -1229,7 +1232,7 @@ $ProductDailyPriceEntityCopyWith<$Res>? get productDailyprice {
 /// @nodoc
 mixin _$ProductDailyPriceEntity {
 
- int? get id; String? get price; int? get productId; String? get createdAt; String? get updatedAt;
+ int? get id; String? get price; String? get segmentPrice; int? get productId; String? get createdAt; String? get updatedAt;
 /// Create a copy of ProductDailyPriceEntity
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -1242,16 +1245,16 @@ $ProductDailyPriceEntityCopyWith<ProductDailyPriceEntity> get copyWith => _$Prod
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductDailyPriceEntity&&(identical(other.id, id) || other.id == id)&&(identical(other.price, price) || other.price == price)&&(identical(other.productId, productId) || other.productId == productId)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductDailyPriceEntity&&(identical(other.id, id) || other.id == id)&&(identical(other.price, price) || other.price == price)&&(identical(other.segmentPrice, segmentPrice) || other.segmentPrice == segmentPrice)&&(identical(other.productId, productId) || other.productId == productId)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,price,productId,createdAt,updatedAt);
+int get hashCode => Object.hash(runtimeType,id,price,segmentPrice,productId,createdAt,updatedAt);
 
 @override
 String toString() {
-  return 'ProductDailyPriceEntity(id: $id, price: $price, productId: $productId, createdAt: $createdAt, updatedAt: $updatedAt)';
+  return 'ProductDailyPriceEntity(id: $id, price: $price, segmentPrice: $segmentPrice, productId: $productId, createdAt: $createdAt, updatedAt: $updatedAt)';
 }
 
 
@@ -1262,7 +1265,7 @@ abstract mixin class $ProductDailyPriceEntityCopyWith<$Res>  {
   factory $ProductDailyPriceEntityCopyWith(ProductDailyPriceEntity value, $Res Function(ProductDailyPriceEntity) _then) = _$ProductDailyPriceEntityCopyWithImpl;
 @useResult
 $Res call({
- int? id, String? price, int? productId, String? createdAt, String? updatedAt
+ int? id, String? price, String? segmentPrice, int? productId, String? createdAt, String? updatedAt
 });
 
 
@@ -1279,10 +1282,11 @@ class _$ProductDailyPriceEntityCopyWithImpl<$Res>
 
 /// Create a copy of ProductDailyPriceEntity
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = freezed,Object? price = freezed,Object? productId = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = freezed,Object? price = freezed,Object? segmentPrice = freezed,Object? productId = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,}) {
   return _then(_self.copyWith(
 id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int?,price: freezed == price ? _self.price : price // ignore: cast_nullable_to_non_nullable
+as String?,segmentPrice: freezed == segmentPrice ? _self.segmentPrice : segmentPrice // ignore: cast_nullable_to_non_nullable
 as String?,productId: freezed == productId ? _self.productId : productId // ignore: cast_nullable_to_non_nullable
 as int?,createdAt: freezed == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as String?,updatedAt: freezed == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
@@ -1371,10 +1375,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int? id,  String? price,  int? productId,  String? createdAt,  String? updatedAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int? id,  String? price,  String? segmentPrice,  int? productId,  String? createdAt,  String? updatedAt)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ProductDailyPriceEntity() when $default != null:
-return $default(_that.id,_that.price,_that.productId,_that.createdAt,_that.updatedAt);case _:
+return $default(_that.id,_that.price,_that.segmentPrice,_that.productId,_that.createdAt,_that.updatedAt);case _:
   return orElse();
 
 }
@@ -1392,10 +1396,10 @@ return $default(_that.id,_that.price,_that.productId,_that.createdAt,_that.updat
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int? id,  String? price,  int? productId,  String? createdAt,  String? updatedAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int? id,  String? price,  String? segmentPrice,  int? productId,  String? createdAt,  String? updatedAt)  $default,) {final _that = this;
 switch (_that) {
 case _ProductDailyPriceEntity():
-return $default(_that.id,_that.price,_that.productId,_that.createdAt,_that.updatedAt);case _:
+return $default(_that.id,_that.price,_that.segmentPrice,_that.productId,_that.createdAt,_that.updatedAt);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1412,10 +1416,10 @@ return $default(_that.id,_that.price,_that.productId,_that.createdAt,_that.updat
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int? id,  String? price,  int? productId,  String? createdAt,  String? updatedAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int? id,  String? price,  String? segmentPrice,  int? productId,  String? createdAt,  String? updatedAt)?  $default,) {final _that = this;
 switch (_that) {
 case _ProductDailyPriceEntity() when $default != null:
-return $default(_that.id,_that.price,_that.productId,_that.createdAt,_that.updatedAt);case _:
+return $default(_that.id,_that.price,_that.segmentPrice,_that.productId,_that.createdAt,_that.updatedAt);case _:
   return null;
 
 }
@@ -1427,11 +1431,12 @@ return $default(_that.id,_that.price,_that.productId,_that.createdAt,_that.updat
 @JsonSerializable()
 
 class _ProductDailyPriceEntity implements ProductDailyPriceEntity {
-  const _ProductDailyPriceEntity({this.id, this.price, this.productId, this.createdAt, this.updatedAt});
+  const _ProductDailyPriceEntity({this.id, this.price, this.segmentPrice, this.productId, this.createdAt, this.updatedAt});
   factory _ProductDailyPriceEntity.fromJson(Map<String, dynamic> json) => _$ProductDailyPriceEntityFromJson(json);
 
 @override final  int? id;
 @override final  String? price;
+@override final  String? segmentPrice;
 @override final  int? productId;
 @override final  String? createdAt;
 @override final  String? updatedAt;
@@ -1449,16 +1454,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProductDailyPriceEntity&&(identical(other.id, id) || other.id == id)&&(identical(other.price, price) || other.price == price)&&(identical(other.productId, productId) || other.productId == productId)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProductDailyPriceEntity&&(identical(other.id, id) || other.id == id)&&(identical(other.price, price) || other.price == price)&&(identical(other.segmentPrice, segmentPrice) || other.segmentPrice == segmentPrice)&&(identical(other.productId, productId) || other.productId == productId)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,price,productId,createdAt,updatedAt);
+int get hashCode => Object.hash(runtimeType,id,price,segmentPrice,productId,createdAt,updatedAt);
 
 @override
 String toString() {
-  return 'ProductDailyPriceEntity(id: $id, price: $price, productId: $productId, createdAt: $createdAt, updatedAt: $updatedAt)';
+  return 'ProductDailyPriceEntity(id: $id, price: $price, segmentPrice: $segmentPrice, productId: $productId, createdAt: $createdAt, updatedAt: $updatedAt)';
 }
 
 
@@ -1469,7 +1474,7 @@ abstract mixin class _$ProductDailyPriceEntityCopyWith<$Res> implements $Product
   factory _$ProductDailyPriceEntityCopyWith(_ProductDailyPriceEntity value, $Res Function(_ProductDailyPriceEntity) _then) = __$ProductDailyPriceEntityCopyWithImpl;
 @override @useResult
 $Res call({
- int? id, String? price, int? productId, String? createdAt, String? updatedAt
+ int? id, String? price, String? segmentPrice, int? productId, String? createdAt, String? updatedAt
 });
 
 
@@ -1486,10 +1491,11 @@ class __$ProductDailyPriceEntityCopyWithImpl<$Res>
 
 /// Create a copy of ProductDailyPriceEntity
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = freezed,Object? price = freezed,Object? productId = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = freezed,Object? price = freezed,Object? segmentPrice = freezed,Object? productId = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,}) {
   return _then(_ProductDailyPriceEntity(
 id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int?,price: freezed == price ? _self.price : price // ignore: cast_nullable_to_non_nullable
+as String?,segmentPrice: freezed == segmentPrice ? _self.segmentPrice : segmentPrice // ignore: cast_nullable_to_non_nullable
 as String?,productId: freezed == productId ? _self.productId : productId // ignore: cast_nullable_to_non_nullable
 as int?,createdAt: freezed == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as String?,updatedAt: freezed == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
