@@ -7,7 +7,6 @@ import '../../../../../core/errors/api_error_model.dart';
 import '../../../../core/networking/api_result.dart';
 import '../../../customers/domain/entities/customer_daily_reports_res_entity.dart';
 import '../../../customers/present/blocs/bloc/customers_bloc.dart';
-import '../../domain/entities/create_daily_collaction_req_entity.dart';
 import '../../domain/entities/update_daily_collection_req_entity.dart';
 import '../../domain/usecases/daily_collections_use_cases.dart';
 part 'update_daily_collections_bloc.freezed.dart';
