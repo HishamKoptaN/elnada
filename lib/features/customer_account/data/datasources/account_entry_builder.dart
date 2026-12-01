@@ -11,18 +11,18 @@ class AccountEntryBuilder {
     final rows = <_Row>[];
     for (final sale in sales) {
       rows.add(_Row(
-        id: (sale['id'] as num?)?.toInt() ?? 0,
+        id: _int(sale['id']),
         date: _date(sale['date']),
-        amount: (sale['total_amount'] as num?)?.toInt() ?? 0,
+        amount: _int(sale['total_amount']),
         type: 'sale',
         description: 'مبيعات',
       ));
     }
     for (final payment in payments) {
       rows.add(_Row(
-        id: (payment['id'] as num?)?.toInt() ?? 0,
+        id: _int(payment['id']),
         date: _date(payment['date']),
-        amount: -((payment['amount'] as num?)?.toInt() ?? 0),
+        amount: -_int(payment['amount']),
         type: 'payment',
         description: 'تحصيل',
       ));
@@ -46,6 +46,13 @@ class AccountEntryBuilder {
 
   static DateTime _date(Object? value) =>
       DateTime.tryParse(value?.toString() ?? '') ?? DateTime(1970);
+
+  /// يحوّل القيمة إلى عدد صحيح؛ القيم الناقصة أو غير الصالحة تصبح 0.
+  static int _int(Object? value) {
+    if (value is num) return value.toInt();
+    if (value is String) return int.tryParse(value) ?? 0;
+    return 0;
+  }
 }
 
 class _Row {
