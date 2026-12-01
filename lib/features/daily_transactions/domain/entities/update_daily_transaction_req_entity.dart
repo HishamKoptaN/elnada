@@ -38,8 +38,8 @@ class UpdateDailyTransactionReqEntity {
 
   bool hasPriceChanged({required ProductPriceEntity originalProductPrice}) {
     final String originalStr =
-        originalProductPrice.productDailyprice?.price?.trim() ?? "";
-    final String currentStr = weight.value?.trim() ?? "";
+        originalProductPrice.productDailyprice?.price?.trim() ?? '';
+    final String currentStr = weight.value?.trim() ?? '';
     if (originalStr == currentStr) return false;
     final double? originalNum = double.tryParse(originalStr);
     final double? currentNum = double.tryParse(currentStr);

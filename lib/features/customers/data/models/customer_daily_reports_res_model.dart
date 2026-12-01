@@ -110,8 +110,8 @@ abstract class ProductOrderModel with _$ProductOrderModel {
 @freezed
 abstract class ProductModel with _$ProductModel {
   const factory ProductModel({
-    @JsonKey(name: "id") int? id,
-    @JsonKey(name: "name") String? name,
+    @JsonKey(name: 'id') int? id,
+    @JsonKey(name: 'name') String? name,
   }) = _ProductModel;
   factory ProductModel.fromJson(Map<String, Object?> json) =>
       _$ProductModelFromJson(json);
