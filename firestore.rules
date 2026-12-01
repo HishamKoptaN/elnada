@@ -1,0 +1,92 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ملاحظة أمنية:
+    // المشروع يعمل بدون Firebase Auth، لذا لا يمكن تقييد الوصول بحسب المستخدم.
+    // هذه القواعد تقيد الوصول بالمجموعات المعروفة فقط، وتتحقق من صحة البيانات الأساسية،
+    // وتمنع الكتابة في المجموعات غير المعروفة. الأمان الحقيقي يحتاج Firebase Auth.
+
+    // العملاء
+    match /customers/{id} {
+      allow read: if true;
+      allow create, update: if isCustomer(request.resource.data);
+      allow delete: if true;
+    }
+
+    // المنتجات
+    match /products/{id} {
+      allow read: if true;
+      allow create, update: if request.resource.data is map;
+      allow delete: if true;
+    }
+
+    // أسعار المنتجات اليومية (جملة + قطاعي)
+    match /product_daily_prices/{id} {
+      allow read: if true;
+      allow create, update: if request.resource.data is map;
+      allow delete: if true;
+    }
+
+    // المعاملات (المشتريات)
+    match /transactions/{id} {
+      allow read: if true;
+      allow create, update: if request.resource.data is map;
+      allow delete: if true;
+    }
+
+    // التحصيلات
+    match /collections/{id} {
+      allow read: if true;
+      allow create, update: if request.resource.data is map;
+      allow delete: if true;
+    }
+
+    // الطلبات
+    match /orders/{id} {
+      allow read: if true;
+      allow create, update: if request.resource.data is map;
+      allow delete: if true;
+    }
+
+    // الخصومات
+    match /price_discounts/{id} {
+      allow read: if true;
+      allow create, update: if request.resource.data is map;
+      allow delete: if true;
+    }
+
+    // المرتجعات
+    match /returns/{id} {
+      allow read: if true;
+      allow create, update: if request.resource.data is map;
+      allow delete: if true;
+    }
+
+    // الإعدادات
+    match /settings/{id} {
+      allow read: if true;
+      allow create, update: if request.resource.data is map;
+      allow delete: if true;
+    }
+
+    // عدّادات المعرّفات (counters/{collection})
+    match /counters/{id} {
+      allow read: if true;
+      allow create, update: if request.resource.data is map;
+      allow delete: if false; // لا حذف للعدّادات
+    }
+
+    // أي مجموعة غير معروفة: منع القراءة والكتابة
+    match /{collection}/{doc=**} {
+      allow read, write: if false;
+    }
+  }
+}
+
+function isCustomer(data) {
+  return data is map
+    && (!data.keys().hasAny(['name']) || data.name is string)   // الاسم (إن وُجد) يجب أن يكون نصاً
+    && (!data.keys().hasAny(['number']) || data.number is int)   // الرقم (إن وُجد) يجب أن يكون عدداً صحيحاً
+    && (!data.keys().hasAny(['phone']) || data.phone is string)  // الهاتف (إن وُجد) يجب أن يكون نصاً
+    && (!data.keys().hasAny(['category']) || data.category is string); // التصنيف (إن وُجد) يجب أن يكون نصاً
+}
