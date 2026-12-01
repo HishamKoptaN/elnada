@@ -21,6 +21,10 @@ abstract class CustomersEvent with _$CustomersEvent {
   const factory CustomersEvent.updateCustomerDailyReport({
     required CustomerDailyReportEntity customerDailyReport,
   }) = _UpdateCustomerDailyReport;
+  const factory CustomersEvent.categoryChanged({
+    required int customerId,
+    required String category,
+  }) = _CategoryChanged;
   const factory CustomersEvent.print({
     required List<CustomerDailyReportEntity> reports,
   }) = _Print;

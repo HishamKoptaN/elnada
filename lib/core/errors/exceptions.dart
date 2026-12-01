@@ -1,4 +1,3 @@
-import 'package:dio/dio.dart';
 import 'package:equatable/equatable.dart';
 
 /// Base exception class for all application exceptions
@@ -63,52 +62,6 @@ class ServerException extends AppException {
   }) : super(
           code: code ?? 'server_error',
         );
-
-  /// Creates a [ServerException] from a [DioException]
-  factory ServerException.fromDioException(DioException e) {
-    switch (e.type) {
-      case DioExceptionType.connectionTimeout:
-        return const ServerException(
-          message: 'Connection timeout',
-          code: 'connection_timeout',
-        );
-      case DioExceptionType.sendTimeout:
-        return const ServerException(
-          message: 'Send timeout',
-          code: 'send_timeout',
-        );
-      case DioExceptionType.receiveTimeout:
-        return const ServerException(
-          message: 'Receive timeout',
-          code: 'receive_timeout',
-        );
-      case DioExceptionType.badResponse:
-        return ServerException(
-          message: e.response?.data?['message']?.toString() ?? 
-                 e.response?.statusMessage ?? 
-                 'Bad response',
-          code: e.response?.statusCode?.toString() ?? 'bad_response',
-          stackTrace: e.stackTrace,
-        );
-      case DioExceptionType.cancel:
-        return const ServerException(
-          message: 'Request cancelled',
-          code: 'request_cancelled',
-        );
-      case DioExceptionType.connectionError:
-        return const ServerException(
-          message: 'Connection error',
-          code: 'connection_error',
-        );
-      case DioExceptionType.unknown:
-      default:
-        return ServerException(
-          message: e.message ?? 'Unknown server error',
-          code: 'unknown_error',
-          stackTrace: e.stackTrace,
-        );
-    }
-  }
 }
 
 /// Exception thrown when there's a network connectivity issue

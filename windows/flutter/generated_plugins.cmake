@@ -6,13 +6,15 @@ list(APPEND FLUTTER_PLUGIN_LIST
   auto_updater_windows
   charset_converter
   connectivity_plus
+  firebase_core
+  cloud_firestore
   flutter_secure_storage_windows
-  flutter_thermal_printer
   permission_handler_windows
   printing
-  share_plus
   universal_ble
+  flutter_thermal_printer
   url_launcher_windows
+  share_plus
 )
 
 list(APPEND FLUTTER_FFI_PLUGIN_LIST

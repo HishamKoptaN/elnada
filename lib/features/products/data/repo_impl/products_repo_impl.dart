@@ -5,20 +5,20 @@ import '../../../customers/data/mappers/customer_daily_reports_res_mapper.dart';
 import '../../../customers/domain/entities/customer_daily_reports_res_entity.dart';
 import '../../domain/entities/product_entity.dart';
 import '../../domain/repo/product_repo.dart';
-import '../datasources/products_api.dart';
+import '../datasources/products_firestore.dart';
 import '../mappers/products_mapper.dart';
 
 @Singleton(as: ProductsRepo)
 class ProductsRepoImpl implements ProductsRepo {
-  final ProductsApi productsApi;
-  ProductsRepoImpl(this.productsApi);
+  final ProductsFirestoreDataSource productsDataSource;
+  ProductsRepoImpl(this.productsDataSource);
 
   @override
   Future<ApiResult<ProductDailyPriceEntity?>> updateProductPrice({
     required UpdateProductPriceReqEntity updateProductPriceReq,
   }) async {
     try {
-      final res = await productsApi.updateProductPrice(
+      final res = await productsDataSource.updateProductPrice(
         updateProductPriceReq: updateProductPriceReq.toModel(),
       );
       return ApiResult.success(data: res.toEntity());

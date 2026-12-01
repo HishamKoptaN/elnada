@@ -71,6 +71,7 @@ _CustomerEntity _$CustomerEntityFromJson(Map<String, dynamic> json) =>
       number: json['number'] as String?,
       name: json['name'] as String?,
       phone: json['phone'] as String?,
+      category: json['category'] as String?,
     );
 
 Map<String, dynamic> _$CustomerEntityToJson(_CustomerEntity instance) =>
@@ -79,6 +80,7 @@ Map<String, dynamic> _$CustomerEntityToJson(_CustomerEntity instance) =>
       'number': instance.number,
       'name': instance.name,
       'phone': instance.phone,
+      'category': instance.category,
     };
 
 _ProductPriceEntity _$ProductPriceEntityFromJson(Map<String, dynamic> json) =>
@@ -104,6 +106,7 @@ _ProductDailyPriceEntity _$ProductDailyPriceEntityFromJson(
 ) => _ProductDailyPriceEntity(
   id: (json['id'] as num?)?.toInt(),
   price: json['price'] as String?,
+  segmentPrice: json['segmentPrice'] as String?,
   productId: (json['productId'] as num?)?.toInt(),
   createdAt: json['createdAt'] as String?,
   updatedAt: json['updatedAt'] as String?,
@@ -114,6 +117,7 @@ Map<String, dynamic> _$ProductDailyPriceEntityToJson(
 ) => <String, dynamic>{
   'id': instance.id,
   'price': instance.price,
+  'segmentPrice': instance.segmentPrice,
   'productId': instance.productId,
   'createdAt': instance.createdAt,
   'updatedAt': instance.updatedAt,

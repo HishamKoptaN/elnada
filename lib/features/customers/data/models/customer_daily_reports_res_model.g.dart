@@ -70,6 +70,7 @@ _CustomerModel _$CustomerModelFromJson(Map<String, dynamic> json) =>
       number: (json['number'] as num?)?.toInt(),
       name: json['name'] as String?,
       phone: json['phone'] as String?,
+      category: json['category'] as String?,
       createdAt: json['created_at'] as String?,
       updatedAt: json['updated_at'] as String?,
     );
@@ -80,6 +81,7 @@ Map<String, dynamic> _$CustomerModelToJson(_CustomerModel instance) =>
       'number': instance.number,
       'name': instance.name,
       'phone': instance.phone,
+      'category': instance.category,
       'created_at': instance.createdAt,
       'updated_at': instance.updatedAt,
     };
@@ -107,6 +109,7 @@ _ProductDailyPriceModel _$ProductDailyPriceModelFromJson(
 ) => _ProductDailyPriceModel(
   id: (json['id'] as num?)?.toInt(),
   price: (json['price'] as num?)?.toDouble(),
+  segmentPrice: (json['segment_price'] as num?)?.toDouble(),
   productId: (json['product_id'] as num?)?.toInt(),
   createdAt: json['created_at'] as String?,
   updatedAt: json['updated_at'] as String?,
@@ -117,6 +120,7 @@ Map<String, dynamic> _$ProductDailyPriceModelToJson(
 ) => <String, dynamic>{
   'id': instance.id,
   'price': instance.price,
+  'segment_price': instance.segmentPrice,
   'product_id': instance.productId,
   'created_at': instance.createdAt,
   'updated_at': instance.updatedAt,

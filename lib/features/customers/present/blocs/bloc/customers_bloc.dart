@@ -151,6 +151,27 @@ class CustomersBloc extends HydratedBloc<CustomersEvent, CustomersState> {
             },
           );
         },
+        categoryChanged: (customerId, category) {
+          state.mapOrNull(
+            loaded: (state) {
+              final reports = state.customersRes.customerDailyReports;
+              if (reports == null) return null;
+              final updated = reports.map((report) {
+                if (report.customer?.id != customerId) return report;
+                return report.copyWith(
+                  customer: report.customer?.copyWith(category: category),
+                );
+              }).toList();
+              emit(
+                state.copyWith(
+                  customersRes: state.customersRes.copyWith(
+                    customerDailyReports: updated,
+                  ),
+                ),
+              );
+            },
+          );
+        },
         print: (reports) {},
       );
     }, transformer: restartable());

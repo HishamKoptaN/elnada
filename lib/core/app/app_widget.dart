@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import '../../features/customer_account/present/bloc/customer_account_bloc.dart';
 import '../../features/customers/present/blocs/bloc/customers_bloc.dart';
+import '../../features/customers/present/blocs/update_customer_category_bloc/update_customer_category_bloc.dart';
 import '../../features/daily_collections/present/bloc/daily_collections_bloc.dart';
 import '../../features/daily_collections/present/update_collection_bloc/update_daily_collections_bloc.dart';
 import '../../features/daily_orders/present/bloc/daily_orders_bloc.dart';
@@ -21,6 +23,12 @@ class TahaApp extends StatelessWidget {
     return MultiBlocProvider(
       providers: [
         BlocProvider<CustomersBloc>(create: (_) => getIt<CustomersBloc>()),
+        BlocProvider<CustomerAccountBloc>(
+          create: (_) => getIt<CustomerAccountBloc>(),
+        ),
+        BlocProvider<UpdateCustomerCategoryBloc>(
+          create: (_) => getIt<UpdateCustomerCategoryBloc>(),
+        ),
         BlocProvider<ProductsBloc>(create: (_) => getIt<ProductsBloc>()),
         BlocProvider<DailyTransactionsBloc>(
           create: (_) => getIt<DailyTransactionsBloc>(),

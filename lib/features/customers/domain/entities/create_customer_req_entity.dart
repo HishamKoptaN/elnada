@@ -10,6 +10,7 @@ abstract class CreateCustomerReqEntity with _$CreateCustomerReqEntity {
   const factory CreateCustomerReqEntity({
     GenericFormzInput<String>? name,
     GenericFormzInput<String>? number,
+    String? category,
     @JsonKey(includeIfNull: false) FormzSubmissionStatus? formzSubmissionStatus,
   }) = _CreateCustomerReqEntity;
   GenericFormzInput<String> get nameInput =>

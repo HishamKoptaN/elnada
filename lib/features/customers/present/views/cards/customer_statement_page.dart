@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import '../../../../../core/di/dependency_injection.dart';
 import '../../../../../core/widgets/custom_circular_progress.dart';
-import '../../blocs/bloc/customers_bloc.dart';
-import 'widgets/customer_statement_header.dart';
-import '../widgets/date/period_selector.dart';
+import '../../../../customer_account/present/bloc/customer_account_bloc.dart';
+import '../../../../customer_account/present/widgets/account_entries_list.dart';
+import '../../../../customer_account/present/widgets/account_summary_card.dart';
 
 class CustomerStatementPage extends StatefulWidget {
   const CustomerStatementPage({
@@ -13,6 +14,7 @@ class CustomerStatementPage extends StatefulWidget {
     required this.customerId,
     required this.customerName,
   });
+
   final int customerId;
   final String customerName;
   static const String routeName = 'customer-statement';
@@ -25,82 +27,36 @@ class _CustomerStatementPageState extends State<CustomerStatementPage> {
   @override
   void initState() {
     super.initState();
-    getIt<CustomersBloc>().add(
-      CustomersEvent.getCustomerStatement(
-        customerId: widget.customerId,
-        days: null,
-      ),
-    );
-  }
-
-  void _printStatement() {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text('سيتم إضافة الطباعة قريباً'),
-        backgroundColor: Colors.blue[700],
-      ),
+    getIt<CustomerAccountBloc>().add(
+      CustomerAccountEvent.getStatement(customerId: widget.customerId),
     );
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SafeArea(
-        child: SingleChildScrollView(
-          child: Column(
-            children: [
-              CustomerStatementHeader(
-                customerName: widget.customerName,
-                onPrint: () {},
-                onShare: () {},
+      appBar: AppBar(title: Text('كشف حساب ${widget.customerName}')),
+      body: BlocBuilder<CustomerAccountBloc, CustomerAccountState>(
+        builder: (context, state) {
+          return state.maybeMap(
+            loaded: (loaded) => Column(
+              children: [
+                AccountSummaryCard(account: loaded.account),
+                Expanded(
+                  child: AccountEntriesList(entries: loaded.account.entries),
+                ),
+              ],
+            ),
+            loading: (_) => const CustomCircularProgress(),
+            failure: (failure) => Center(
+              child: Text(
+                failure.apiErrorModel.message ?? 'حدث خطأ في تحميل الحساب',
+                style: TextStyle(fontSize: 14.sp),
               ),
-              BlocConsumer<CustomersBloc, CustomersState>(
-                listener: (context, state) {},
-                builder: (context, state) {
-                  return state.maybeMap(
-                    loaded: (loadedState) {
-                      return Column(
-                        children: [
-                          SizedBox(height: 16.h),
-                          PeriodSelector(
-                            period: 'آخر 10 أيام',
-                            onChange: () {},
-                          ),
-                          SizedBox(height: 16.h),
-                          SizedBox(height: 16.h),
-                        ],
-                      );
-                    },
-                    loading: (_) {
-                      return const CustomCircularProgress();
-                    },
-                    failure: (failure) {
-                      return Center(
-                        child: Text('Error: ${failure.apiErrorModel.message}'),
-                      );
-                    },
-                    orElse: () => const SizedBox.shrink(),
-                  );
-                },
-              ),
-            ],
-          ),
-        ),
-      ),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () {
-          _printStatement();
+            ),
+            orElse: () => const SizedBox.shrink(),
+          );
         },
-        backgroundColor: Colors.blue[700],
-        icon: Icon(Icons.print, color: Colors.white, size: 24.sp),
-        label: Text(
-          'طباعة',
-          style: TextStyle(
-            color: Colors.white,
-            fontSize: 14.sp,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
       ),
     );
   }

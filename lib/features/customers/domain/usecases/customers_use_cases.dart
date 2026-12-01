@@ -38,4 +38,11 @@ class CustomersUseCases {
   }) async {
     return await customersRepo.create(createCustomerReq: createCustomerReq);
   }
+
+  Future<ApiResult<CustomerEntity>> updateCategory({
+    required int id,
+    required String category,
+  }) async {
+    return await customersRepo.updateCategory(id: id, category: category);
+  }
 }

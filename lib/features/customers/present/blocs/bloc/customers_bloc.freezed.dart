@@ -55,7 +55,7 @@ extension CustomersEventPatterns on CustomersEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _GetCustomers value)?  getCustomers,TResult Function( _GetCustomerDailyReport value)?  getCustomerDailyReport,TResult Function( _GetCustomerStatement value)?  getCustomerStatement,TResult Function( _SearchCustomers value)?  searchCustomers,TResult Function( _DisposeSearch value)?  disposeSearch,TResult Function( _PriceChanged value)?  priceChanged,TResult Function( _UpdateCustomerDailyReport value)?  updateCustomerDailyReport,TResult Function( _Print value)?  print,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _GetCustomers value)?  getCustomers,TResult Function( _GetCustomerDailyReport value)?  getCustomerDailyReport,TResult Function( _GetCustomerStatement value)?  getCustomerStatement,TResult Function( _SearchCustomers value)?  searchCustomers,TResult Function( _DisposeSearch value)?  disposeSearch,TResult Function( _PriceChanged value)?  priceChanged,TResult Function( _UpdateCustomerDailyReport value)?  updateCustomerDailyReport,TResult Function( _CategoryChanged value)?  categoryChanged,TResult Function( _Print value)?  print,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case _GetCustomers() when getCustomers != null:
@@ -65,7 +65,8 @@ return getCustomerStatement(_that);case _SearchCustomers() when searchCustomers 
 return searchCustomers(_that);case _DisposeSearch() when disposeSearch != null:
 return disposeSearch(_that);case _PriceChanged() when priceChanged != null:
 return priceChanged(_that);case _UpdateCustomerDailyReport() when updateCustomerDailyReport != null:
-return updateCustomerDailyReport(_that);case _Print() when print != null:
+return updateCustomerDailyReport(_that);case _CategoryChanged() when categoryChanged != null:
+return categoryChanged(_that);case _Print() when print != null:
 return print(_that);case _:
   return orElse();
 
@@ -84,7 +85,7 @@ return print(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _GetCustomers value)  getCustomers,required TResult Function( _GetCustomerDailyReport value)  getCustomerDailyReport,required TResult Function( _GetCustomerStatement value)  getCustomerStatement,required TResult Function( _SearchCustomers value)  searchCustomers,required TResult Function( _DisposeSearch value)  disposeSearch,required TResult Function( _PriceChanged value)  priceChanged,required TResult Function( _UpdateCustomerDailyReport value)  updateCustomerDailyReport,required TResult Function( _Print value)  print,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _GetCustomers value)  getCustomers,required TResult Function( _GetCustomerDailyReport value)  getCustomerDailyReport,required TResult Function( _GetCustomerStatement value)  getCustomerStatement,required TResult Function( _SearchCustomers value)  searchCustomers,required TResult Function( _DisposeSearch value)  disposeSearch,required TResult Function( _PriceChanged value)  priceChanged,required TResult Function( _UpdateCustomerDailyReport value)  updateCustomerDailyReport,required TResult Function( _CategoryChanged value)  categoryChanged,required TResult Function( _Print value)  print,}){
 final _that = this;
 switch (_that) {
 case _GetCustomers():
@@ -94,7 +95,8 @@ return getCustomerStatement(_that);case _SearchCustomers():
 return searchCustomers(_that);case _DisposeSearch():
 return disposeSearch(_that);case _PriceChanged():
 return priceChanged(_that);case _UpdateCustomerDailyReport():
-return updateCustomerDailyReport(_that);case _Print():
+return updateCustomerDailyReport(_that);case _CategoryChanged():
+return categoryChanged(_that);case _Print():
 return print(_that);case _:
   throw StateError('Unexpected subclass');
 
@@ -112,7 +114,7 @@ return print(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _GetCustomers value)?  getCustomers,TResult? Function( _GetCustomerDailyReport value)?  getCustomerDailyReport,TResult? Function( _GetCustomerStatement value)?  getCustomerStatement,TResult? Function( _SearchCustomers value)?  searchCustomers,TResult? Function( _DisposeSearch value)?  disposeSearch,TResult? Function( _PriceChanged value)?  priceChanged,TResult? Function( _UpdateCustomerDailyReport value)?  updateCustomerDailyReport,TResult? Function( _Print value)?  print,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _GetCustomers value)?  getCustomers,TResult? Function( _GetCustomerDailyReport value)?  getCustomerDailyReport,TResult? Function( _GetCustomerStatement value)?  getCustomerStatement,TResult? Function( _SearchCustomers value)?  searchCustomers,TResult? Function( _DisposeSearch value)?  disposeSearch,TResult? Function( _PriceChanged value)?  priceChanged,TResult? Function( _UpdateCustomerDailyReport value)?  updateCustomerDailyReport,TResult? Function( _CategoryChanged value)?  categoryChanged,TResult? Function( _Print value)?  print,}){
 final _that = this;
 switch (_that) {
 case _GetCustomers() when getCustomers != null:
@@ -122,7 +124,8 @@ return getCustomerStatement(_that);case _SearchCustomers() when searchCustomers 
 return searchCustomers(_that);case _DisposeSearch() when disposeSearch != null:
 return disposeSearch(_that);case _PriceChanged() when priceChanged != null:
 return priceChanged(_that);case _UpdateCustomerDailyReport() when updateCustomerDailyReport != null:
-return updateCustomerDailyReport(_that);case _Print() when print != null:
+return updateCustomerDailyReport(_that);case _CategoryChanged() when categoryChanged != null:
+return categoryChanged(_that);case _Print() when print != null:
 return print(_that);case _:
   return null;
 
@@ -140,7 +143,7 @@ return print(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( DateTime date)?  getCustomers,TResult Function( int id)?  getCustomerDailyReport,TResult Function( int customerId,  int? days)?  getCustomerStatement,TResult Function( DateTime selectedDate,  String query)?  searchCustomers,TResult Function()?  disposeSearch,TResult Function( ProductDailyPriceEntity productPrice)?  priceChanged,TResult Function( CustomerDailyReportEntity customerDailyReport)?  updateCustomerDailyReport,TResult Function( List<CustomerDailyReportEntity> reports)?  print,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( DateTime date)?  getCustomers,TResult Function( int id)?  getCustomerDailyReport,TResult Function( int customerId,  int? days)?  getCustomerStatement,TResult Function( DateTime selectedDate,  String query)?  searchCustomers,TResult Function()?  disposeSearch,TResult Function( ProductDailyPriceEntity productPrice)?  priceChanged,TResult Function( CustomerDailyReportEntity customerDailyReport)?  updateCustomerDailyReport,TResult Function( int customerId,  String category)?  categoryChanged,TResult Function( List<CustomerDailyReportEntity> reports)?  print,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _GetCustomers() when getCustomers != null:
 return getCustomers(_that.date);case _GetCustomerDailyReport() when getCustomerDailyReport != null:
@@ -149,7 +152,8 @@ return getCustomerStatement(_that.customerId,_that.days);case _SearchCustomers()
 return searchCustomers(_that.selectedDate,_that.query);case _DisposeSearch() when disposeSearch != null:
 return disposeSearch();case _PriceChanged() when priceChanged != null:
 return priceChanged(_that.productPrice);case _UpdateCustomerDailyReport() when updateCustomerDailyReport != null:
-return updateCustomerDailyReport(_that.customerDailyReport);case _Print() when print != null:
+return updateCustomerDailyReport(_that.customerDailyReport);case _CategoryChanged() when categoryChanged != null:
+return categoryChanged(_that.customerId,_that.category);case _Print() when print != null:
 return print(_that.reports);case _:
   return orElse();
 
@@ -168,7 +172,7 @@ return print(_that.reports);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( DateTime date)  getCustomers,required TResult Function( int id)  getCustomerDailyReport,required TResult Function( int customerId,  int? days)  getCustomerStatement,required TResult Function( DateTime selectedDate,  String query)  searchCustomers,required TResult Function()  disposeSearch,required TResult Function( ProductDailyPriceEntity productPrice)  priceChanged,required TResult Function( CustomerDailyReportEntity customerDailyReport)  updateCustomerDailyReport,required TResult Function( List<CustomerDailyReportEntity> reports)  print,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( DateTime date)  getCustomers,required TResult Function( int id)  getCustomerDailyReport,required TResult Function( int customerId,  int? days)  getCustomerStatement,required TResult Function( DateTime selectedDate,  String query)  searchCustomers,required TResult Function()  disposeSearch,required TResult Function( ProductDailyPriceEntity productPrice)  priceChanged,required TResult Function( CustomerDailyReportEntity customerDailyReport)  updateCustomerDailyReport,required TResult Function( int customerId,  String category)  categoryChanged,required TResult Function( List<CustomerDailyReportEntity> reports)  print,}) {final _that = this;
 switch (_that) {
 case _GetCustomers():
 return getCustomers(_that.date);case _GetCustomerDailyReport():
@@ -177,7 +181,8 @@ return getCustomerStatement(_that.customerId,_that.days);case _SearchCustomers()
 return searchCustomers(_that.selectedDate,_that.query);case _DisposeSearch():
 return disposeSearch();case _PriceChanged():
 return priceChanged(_that.productPrice);case _UpdateCustomerDailyReport():
-return updateCustomerDailyReport(_that.customerDailyReport);case _Print():
+return updateCustomerDailyReport(_that.customerDailyReport);case _CategoryChanged():
+return categoryChanged(_that.customerId,_that.category);case _Print():
 return print(_that.reports);case _:
   throw StateError('Unexpected subclass');
 
@@ -195,7 +200,7 @@ return print(_that.reports);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( DateTime date)?  getCustomers,TResult? Function( int id)?  getCustomerDailyReport,TResult? Function( int customerId,  int? days)?  getCustomerStatement,TResult? Function( DateTime selectedDate,  String query)?  searchCustomers,TResult? Function()?  disposeSearch,TResult? Function( ProductDailyPriceEntity productPrice)?  priceChanged,TResult? Function( CustomerDailyReportEntity customerDailyReport)?  updateCustomerDailyReport,TResult? Function( List<CustomerDailyReportEntity> reports)?  print,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( DateTime date)?  getCustomers,TResult? Function( int id)?  getCustomerDailyReport,TResult? Function( int customerId,  int? days)?  getCustomerStatement,TResult? Function( DateTime selectedDate,  String query)?  searchCustomers,TResult? Function()?  disposeSearch,TResult? Function( ProductDailyPriceEntity productPrice)?  priceChanged,TResult? Function( CustomerDailyReportEntity customerDailyReport)?  updateCustomerDailyReport,TResult? Function( int customerId,  String category)?  categoryChanged,TResult? Function( List<CustomerDailyReportEntity> reports)?  print,}) {final _that = this;
 switch (_that) {
 case _GetCustomers() when getCustomers != null:
 return getCustomers(_that.date);case _GetCustomerDailyReport() when getCustomerDailyReport != null:
@@ -204,7 +209,8 @@ return getCustomerStatement(_that.customerId,_that.days);case _SearchCustomers()
 return searchCustomers(_that.selectedDate,_that.query);case _DisposeSearch() when disposeSearch != null:
 return disposeSearch();case _PriceChanged() when priceChanged != null:
 return priceChanged(_that.productPrice);case _UpdateCustomerDailyReport() when updateCustomerDailyReport != null:
-return updateCustomerDailyReport(_that.customerDailyReport);case _Print() when print != null:
+return updateCustomerDailyReport(_that.customerDailyReport);case _CategoryChanged() when categoryChanged != null:
+return categoryChanged(_that.customerId,_that.category);case _Print() when print != null:
 return print(_that.reports);case _:
   return null;
 
@@ -661,6 +667,74 @@ $CustomerDailyReportEntityCopyWith<$Res> get customerDailyReport {
     return _then(_self.copyWith(customerDailyReport: value));
   });
 }
+}
+
+/// @nodoc
+
+
+class _CategoryChanged implements CustomersEvent {
+  const _CategoryChanged({required this.customerId, required this.category});
+  
+
+ final  int customerId;
+ final  String category;
+
+/// Create a copy of CustomersEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$CategoryChangedCopyWith<_CategoryChanged> get copyWith => __$CategoryChangedCopyWithImpl<_CategoryChanged>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CategoryChanged&&(identical(other.customerId, customerId) || other.customerId == customerId)&&(identical(other.category, category) || other.category == category));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,customerId,category);
+
+@override
+String toString() {
+  return 'CustomersEvent.categoryChanged(customerId: $customerId, category: $category)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$CategoryChangedCopyWith<$Res> implements $CustomersEventCopyWith<$Res> {
+  factory _$CategoryChangedCopyWith(_CategoryChanged value, $Res Function(_CategoryChanged) _then) = __$CategoryChangedCopyWithImpl;
+@useResult
+$Res call({
+ int customerId, String category
+});
+
+
+
+
+}
+/// @nodoc
+class __$CategoryChangedCopyWithImpl<$Res>
+    implements _$CategoryChangedCopyWith<$Res> {
+  __$CategoryChangedCopyWithImpl(this._self, this._then);
+
+  final _CategoryChanged _self;
+  final $Res Function(_CategoryChanged) _then;
+
+/// Create a copy of CustomersEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? customerId = null,Object? category = null,}) {
+  return _then(_CategoryChanged(
+customerId: null == customerId ? _self.customerId : customerId // ignore: cast_nullable_to_non_nullable
+as int,category: null == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
 }
 
 /// @nodoc

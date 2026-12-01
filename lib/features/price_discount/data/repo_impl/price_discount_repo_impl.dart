@@ -4,20 +4,20 @@ import '../../../../../core/errors/api_error_handler.dart';
 import '../../../customers/data/mappers/customer_daily_reports_res_mapper.dart';
 import '../../../customers/domain/entities/customer_daily_reports_res_entity.dart';
 import '../../domain/entities/price_discount_req_entity.dart';
-import '../datasources/price_discount_api.dart';
+import '../datasources/price_discount_firestore.dart';
 import '../../domain/repo/price_discount_repo.dart';
 import '../models/price_discount_req_model.dart';
 
 @Singleton(as: PriceDiscountRepo)
 class PriceDiscountRepoImpl implements PriceDiscountRepo {
-  PriceDiscountRepoImpl(this.priceDiscountApi);
-  final PriceDiscountApi priceDiscountApi;
+  PriceDiscountRepoImpl(this.priceDiscountDataSource);
+  final PriceDiscountFirestoreDataSource priceDiscountDataSource;
   @override
   Future<ApiResult<CustomerDailyReportEntity?>> priceDiscount({
     required PriceDiscountReqEntity priceDiscountReq,
   }) async {
     try {
-      final res = await priceDiscountApi.priceDiscount(
+      final res = await priceDiscountDataSource.priceDiscount(
         priceDiscountReq: PriceDiscountReqModel.fromEntity(
           priceDiscountReq: priceDiscountReq,
         ),

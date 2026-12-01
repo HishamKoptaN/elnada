@@ -16,4 +16,8 @@ abstract class CustomersRepo {
   Future<ApiResult<CustomerDailyReportEntity>> create({
     required CreateCustomerReqEntity createCustomerReq,
   });
+  Future<ApiResult<CustomerEntity>> updateCategory({
+    required int id,
+    required String category,
+  });
 }

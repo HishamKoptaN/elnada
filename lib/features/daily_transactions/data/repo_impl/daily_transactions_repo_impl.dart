@@ -6,20 +6,20 @@ import '../../../customers/domain/entities/customer_daily_reports_res_entity.dar
 import '../../domain/entities/create_daily_transaction_req_entity.dart';
 import '../../domain/entities/update_daily_transaction_req_entity.dart';
 import '../../domain/repo/daily_transactions_repo.dart';
-import '../datasources/daily_transactions_api.dart';
+import '../datasources/daily_transactions_firestore.dart';
 import '../mappers/daily_transactions_mapper.dart';
 
 @Singleton(as: DailyTransactionsRepo)
 class DailyTransactionsRepoImpl implements DailyTransactionsRepo {
-  DailyTransactionsRepoImpl(this.dailyTransactionsApi);
-  final DailyTransactionsApi dailyTransactionsApi;
+  DailyTransactionsRepoImpl(this.dailyTransactionsDataSource);
+  final DailyTransactionsFirestoreDataSource dailyTransactionsDataSource;
 
   @override
   Future<ApiResult<CustomerDailyReportEntity?>> create({
     required CreateDailyTransactionReqEntity createDailyTransactionReq,
   }) async {
     try {
-      final res = await dailyTransactionsApi.create(
+      final res = await dailyTransactionsDataSource.create(
         createDailyTransactionReqModel: createDailyTransactionReq.toModel(),
       );
       return ApiResult.success(data: res.toEntity());
@@ -35,7 +35,7 @@ class DailyTransactionsRepoImpl implements DailyTransactionsRepo {
     required UpdateDailyTransactionReqEntity updateDailyTransactionReq,
   }) async {
     try {
-      final res = await dailyTransactionsApi.update(
+      final res = await dailyTransactionsDataSource.update(
         updateDailyTransactionReq: updateDailyTransactionReq.toModel(),
       );
       return ApiResult.success(data: res.toEntity());

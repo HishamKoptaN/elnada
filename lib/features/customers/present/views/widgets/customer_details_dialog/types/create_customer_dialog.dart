@@ -6,6 +6,7 @@ import 'package:form_inputs/form_inputs.dart';
 import 'package:formz/formz.dart';
 import '../../../../../../../core/di/dependency_injection.dart';
 import '../../../../../../../core/widgets/custom_circular_progress.dart';
+import '../../../../../domain/entities/customer_category.dart';
 import '../../../../blocs/create_customer_bloc/create_customer_bloc.dart';
 
 class CreateCustomerDialog {
@@ -83,6 +84,32 @@ class CreateCustomerDialog {
                           ),
                           onFieldSubmitted: (_) {
                             buttonFocus.requestFocus();
+                          },
+                        ),
+                        DropdownButtonFormField<String>(
+                          initialValue: CustomerCategory.normalize(
+                            state.createCustomerReq.category,
+                          ),
+                          decoration: const InputDecoration(
+                            labelText: 'تصنيف الزبون',
+                            border: OutlineInputBorder(),
+                          ),
+                          items: [
+                            for (final category in CustomerCategory.values)
+                              DropdownMenuItem<String>(
+                                value: category,
+                                child: Text(CustomerCategory.label(category)),
+                              ),
+                          ],
+                          onChanged: (value) {
+                            getIt<CreateCustomerBloc>().add(
+                              CreateCustomerEvent.dataChanged(
+                                createCustomerReq:
+                                    state.createCustomerReq.copyWith(
+                                  category: value,
+                                ),
+                              ),
+                            );
                           },
                         ),
                       ],

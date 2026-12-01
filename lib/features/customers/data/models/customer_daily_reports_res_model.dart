@@ -43,6 +43,7 @@ abstract class CustomerModel with _$CustomerModel {
     @JsonKey(name: 'number') int? number,
     @JsonKey(name: 'name') String? name,
     @JsonKey(name: 'phone') String? phone,
+    @JsonKey(name: 'category') String? category,
     @JsonKey(name: 'created_at') String? createdAt,
     @JsonKey(name: 'updated_at') String? updatedAt,
   }) = _CustomerModel;
@@ -66,6 +67,7 @@ abstract class ProductDailyPriceModel with _$ProductDailyPriceModel {
   const factory ProductDailyPriceModel({
     @JsonKey(name: 'id') int? id,
     @JsonKey(name: 'price') double? price,
+    @JsonKey(name: 'segment_price') double? segmentPrice,
     @JsonKey(name: 'product_id') int? productId,
     @JsonKey(name: 'created_at') String? createdAt,
     @JsonKey(name: 'updated_at') String? updatedAt,

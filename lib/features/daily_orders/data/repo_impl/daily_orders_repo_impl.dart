@@ -5,21 +5,21 @@ import '../../../customers/data/mappers/customer_daily_reports_res_mapper.dart';
 import '../../../customers/domain/entities/customer_daily_reports_res_entity.dart';
 import '../../domain/entities/create_daily_order_req_entity.dart';
 import '../../domain/entities/update_daily_order_req_entity.dart';
-import '../datasources/daily_orders_api.dart';
+import '../datasources/daily_orders_firestore.dart';
 import '../../domain/repo/daily_orders_repo.dart';
 import '../mappers/daily_orders_mapper.dart';
 
 @Singleton(as: DailyOrdersRepo)
 class DailyOrdersRepoImpl implements DailyOrdersRepo {
-  final DailyOrdersApi dailyOrdersApi;
-  DailyOrdersRepoImpl(this.dailyOrdersApi);
+  final DailyOrdersFirestoreDataSource dailyOrdersDataSource;
+  DailyOrdersRepoImpl(this.dailyOrdersDataSource);
 
   @override
   Future<ApiResult<CustomerDailyReportEntity?>> create({
     required CreateDailyOrderReqEntity createDailyOrderReq,
   }) async {
     try {
-      final res = await dailyOrdersApi.create(
+      final res = await dailyOrdersDataSource.create(
         createDailyOrderReq: createDailyOrderReq.toModel(),
       );
       return ApiResult.success(data: res.toEntity());
@@ -35,7 +35,7 @@ class DailyOrdersRepoImpl implements DailyOrdersRepo {
     required UpdateDailyOrderReqEntity updateDailyOrderReq,
   }) async {
     try {
-      final res = await dailyOrdersApi.update(
+      final res = await dailyOrdersDataSource.update(
         updateDailyOrderReq: updateDailyOrderReq.toModel(),
       );
       return ApiResult.success(data: res.toEntity());

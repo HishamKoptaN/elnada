@@ -643,7 +643,7 @@ $CustomerModelCopyWith<$Res>? get customer {
 /// @nodoc
 mixin _$CustomerModel {
 
-@JsonKey(name: 'id') int? get id;@JsonKey(name: 'number') int? get number;@JsonKey(name: 'name') String? get name;@JsonKey(name: 'phone') String? get phone;@JsonKey(name: 'created_at') String? get createdAt;@JsonKey(name: 'updated_at') String? get updatedAt;
+@JsonKey(name: 'id') int? get id;@JsonKey(name: 'number') int? get number;@JsonKey(name: 'name') String? get name;@JsonKey(name: 'phone') String? get phone;@JsonKey(name: 'category') String? get category;@JsonKey(name: 'created_at') String? get createdAt;@JsonKey(name: 'updated_at') String? get updatedAt;
 /// Create a copy of CustomerModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -656,16 +656,16 @@ $CustomerModelCopyWith<CustomerModel> get copyWith => _$CustomerModelCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomerModel&&(identical(other.id, id) || other.id == id)&&(identical(other.number, number) || other.number == number)&&(identical(other.name, name) || other.name == name)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomerModel&&(identical(other.id, id) || other.id == id)&&(identical(other.number, number) || other.number == number)&&(identical(other.name, name) || other.name == name)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.category, category) || other.category == category)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,number,name,phone,createdAt,updatedAt);
+int get hashCode => Object.hash(runtimeType,id,number,name,phone,category,createdAt,updatedAt);
 
 @override
 String toString() {
-  return 'CustomerModel(id: $id, number: $number, name: $name, phone: $phone, createdAt: $createdAt, updatedAt: $updatedAt)';
+  return 'CustomerModel(id: $id, number: $number, name: $name, phone: $phone, category: $category, createdAt: $createdAt, updatedAt: $updatedAt)';
 }
 
 
@@ -676,7 +676,7 @@ abstract mixin class $CustomerModelCopyWith<$Res>  {
   factory $CustomerModelCopyWith(CustomerModel value, $Res Function(CustomerModel) _then) = _$CustomerModelCopyWithImpl;
 @useResult
 $Res call({
-@JsonKey(name: 'id') int? id,@JsonKey(name: 'number') int? number,@JsonKey(name: 'name') String? name,@JsonKey(name: 'phone') String? phone,@JsonKey(name: 'created_at') String? createdAt,@JsonKey(name: 'updated_at') String? updatedAt
+@JsonKey(name: 'id') int? id,@JsonKey(name: 'number') int? number,@JsonKey(name: 'name') String? name,@JsonKey(name: 'phone') String? phone,@JsonKey(name: 'category') String? category,@JsonKey(name: 'created_at') String? createdAt,@JsonKey(name: 'updated_at') String? updatedAt
 });
 
 
@@ -693,12 +693,13 @@ class _$CustomerModelCopyWithImpl<$Res>
 
 /// Create a copy of CustomerModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = freezed,Object? number = freezed,Object? name = freezed,Object? phone = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = freezed,Object? number = freezed,Object? name = freezed,Object? phone = freezed,Object? category = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,}) {
   return _then(_self.copyWith(
 id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int?,number: freezed == number ? _self.number : number // ignore: cast_nullable_to_non_nullable
 as int?,name: freezed == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String?,phone: freezed == phone ? _self.phone : phone // ignore: cast_nullable_to_non_nullable
+as String?,category: freezed == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
 as String?,createdAt: freezed == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as String?,updatedAt: freezed == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
 as String?,
@@ -786,10 +787,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: 'id')  int? id, @JsonKey(name: 'number')  int? number, @JsonKey(name: 'name')  String? name, @JsonKey(name: 'phone')  String? phone, @JsonKey(name: 'created_at')  String? createdAt, @JsonKey(name: 'updated_at')  String? updatedAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: 'id')  int? id, @JsonKey(name: 'number')  int? number, @JsonKey(name: 'name')  String? name, @JsonKey(name: 'phone')  String? phone, @JsonKey(name: 'category')  String? category, @JsonKey(name: 'created_at')  String? createdAt, @JsonKey(name: 'updated_at')  String? updatedAt)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _CustomerModel() when $default != null:
-return $default(_that.id,_that.number,_that.name,_that.phone,_that.createdAt,_that.updatedAt);case _:
+return $default(_that.id,_that.number,_that.name,_that.phone,_that.category,_that.createdAt,_that.updatedAt);case _:
   return orElse();
 
 }
@@ -807,10 +808,10 @@ return $default(_that.id,_that.number,_that.name,_that.phone,_that.createdAt,_th
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: 'id')  int? id, @JsonKey(name: 'number')  int? number, @JsonKey(name: 'name')  String? name, @JsonKey(name: 'phone')  String? phone, @JsonKey(name: 'created_at')  String? createdAt, @JsonKey(name: 'updated_at')  String? updatedAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: 'id')  int? id, @JsonKey(name: 'number')  int? number, @JsonKey(name: 'name')  String? name, @JsonKey(name: 'phone')  String? phone, @JsonKey(name: 'category')  String? category, @JsonKey(name: 'created_at')  String? createdAt, @JsonKey(name: 'updated_at')  String? updatedAt)  $default,) {final _that = this;
 switch (_that) {
 case _CustomerModel():
-return $default(_that.id,_that.number,_that.name,_that.phone,_that.createdAt,_that.updatedAt);case _:
+return $default(_that.id,_that.number,_that.name,_that.phone,_that.category,_that.createdAt,_that.updatedAt);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -827,10 +828,10 @@ return $default(_that.id,_that.number,_that.name,_that.phone,_that.createdAt,_th
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: 'id')  int? id, @JsonKey(name: 'number')  int? number, @JsonKey(name: 'name')  String? name, @JsonKey(name: 'phone')  String? phone, @JsonKey(name: 'created_at')  String? createdAt, @JsonKey(name: 'updated_at')  String? updatedAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: 'id')  int? id, @JsonKey(name: 'number')  int? number, @JsonKey(name: 'name')  String? name, @JsonKey(name: 'phone')  String? phone, @JsonKey(name: 'category')  String? category, @JsonKey(name: 'created_at')  String? createdAt, @JsonKey(name: 'updated_at')  String? updatedAt)?  $default,) {final _that = this;
 switch (_that) {
 case _CustomerModel() when $default != null:
-return $default(_that.id,_that.number,_that.name,_that.phone,_that.createdAt,_that.updatedAt);case _:
+return $default(_that.id,_that.number,_that.name,_that.phone,_that.category,_that.createdAt,_that.updatedAt);case _:
   return null;
 
 }
@@ -842,13 +843,14 @@ return $default(_that.id,_that.number,_that.name,_that.phone,_that.createdAt,_th
 @JsonSerializable()
 
 class _CustomerModel implements CustomerModel {
-  const _CustomerModel({@JsonKey(name: 'id') this.id, @JsonKey(name: 'number') this.number, @JsonKey(name: 'name') this.name, @JsonKey(name: 'phone') this.phone, @JsonKey(name: 'created_at') this.createdAt, @JsonKey(name: 'updated_at') this.updatedAt});
+  const _CustomerModel({@JsonKey(name: 'id') this.id, @JsonKey(name: 'number') this.number, @JsonKey(name: 'name') this.name, @JsonKey(name: 'phone') this.phone, @JsonKey(name: 'category') this.category, @JsonKey(name: 'created_at') this.createdAt, @JsonKey(name: 'updated_at') this.updatedAt});
   factory _CustomerModel.fromJson(Map<String, dynamic> json) => _$CustomerModelFromJson(json);
 
 @override@JsonKey(name: 'id') final  int? id;
 @override@JsonKey(name: 'number') final  int? number;
 @override@JsonKey(name: 'name') final  String? name;
 @override@JsonKey(name: 'phone') final  String? phone;
+@override@JsonKey(name: 'category') final  String? category;
 @override@JsonKey(name: 'created_at') final  String? createdAt;
 @override@JsonKey(name: 'updated_at') final  String? updatedAt;
 
@@ -865,16 +867,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CustomerModel&&(identical(other.id, id) || other.id == id)&&(identical(other.number, number) || other.number == number)&&(identical(other.name, name) || other.name == name)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CustomerModel&&(identical(other.id, id) || other.id == id)&&(identical(other.number, number) || other.number == number)&&(identical(other.name, name) || other.name == name)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.category, category) || other.category == category)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,number,name,phone,createdAt,updatedAt);
+int get hashCode => Object.hash(runtimeType,id,number,name,phone,category,createdAt,updatedAt);
 
 @override
 String toString() {
-  return 'CustomerModel(id: $id, number: $number, name: $name, phone: $phone, createdAt: $createdAt, updatedAt: $updatedAt)';
+  return 'CustomerModel(id: $id, number: $number, name: $name, phone: $phone, category: $category, createdAt: $createdAt, updatedAt: $updatedAt)';
 }
 
 
@@ -885,7 +887,7 @@ abstract mixin class _$CustomerModelCopyWith<$Res> implements $CustomerModelCopy
   factory _$CustomerModelCopyWith(_CustomerModel value, $Res Function(_CustomerModel) _then) = __$CustomerModelCopyWithImpl;
 @override @useResult
 $Res call({
-@JsonKey(name: 'id') int? id,@JsonKey(name: 'number') int? number,@JsonKey(name: 'name') String? name,@JsonKey(name: 'phone') String? phone,@JsonKey(name: 'created_at') String? createdAt,@JsonKey(name: 'updated_at') String? updatedAt
+@JsonKey(name: 'id') int? id,@JsonKey(name: 'number') int? number,@JsonKey(name: 'name') String? name,@JsonKey(name: 'phone') String? phone,@JsonKey(name: 'category') String? category,@JsonKey(name: 'created_at') String? createdAt,@JsonKey(name: 'updated_at') String? updatedAt
 });
 
 
@@ -902,12 +904,13 @@ class __$CustomerModelCopyWithImpl<$Res>
 
 /// Create a copy of CustomerModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = freezed,Object? number = freezed,Object? name = freezed,Object? phone = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = freezed,Object? number = freezed,Object? name = freezed,Object? phone = freezed,Object? category = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,}) {
   return _then(_CustomerModel(
 id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int?,number: freezed == number ? _self.number : number // ignore: cast_nullable_to_non_nullable
 as int?,name: freezed == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String?,phone: freezed == phone ? _self.phone : phone // ignore: cast_nullable_to_non_nullable
+as String?,category: freezed == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
 as String?,createdAt: freezed == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as String?,updatedAt: freezed == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
 as String?,
@@ -1235,7 +1238,7 @@ $ProductDailyPriceModelCopyWith<$Res>? get productDailyprice {
 /// @nodoc
 mixin _$ProductDailyPriceModel {
 
-@JsonKey(name: 'id') int? get id;@JsonKey(name: 'price') double? get price;@JsonKey(name: 'product_id') int? get productId;@JsonKey(name: 'created_at') String? get createdAt;@JsonKey(name: 'updated_at') String? get updatedAt;
+@JsonKey(name: 'id') int? get id;@JsonKey(name: 'price') double? get price;@JsonKey(name: 'segment_price') double? get segmentPrice;@JsonKey(name: 'product_id') int? get productId;@JsonKey(name: 'created_at') String? get createdAt;@JsonKey(name: 'updated_at') String? get updatedAt;
 /// Create a copy of ProductDailyPriceModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -1248,16 +1251,16 @@ $ProductDailyPriceModelCopyWith<ProductDailyPriceModel> get copyWith => _$Produc
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductDailyPriceModel&&(identical(other.id, id) || other.id == id)&&(identical(other.price, price) || other.price == price)&&(identical(other.productId, productId) || other.productId == productId)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductDailyPriceModel&&(identical(other.id, id) || other.id == id)&&(identical(other.price, price) || other.price == price)&&(identical(other.segmentPrice, segmentPrice) || other.segmentPrice == segmentPrice)&&(identical(other.productId, productId) || other.productId == productId)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,price,productId,createdAt,updatedAt);
+int get hashCode => Object.hash(runtimeType,id,price,segmentPrice,productId,createdAt,updatedAt);
 
 @override
 String toString() {
-  return 'ProductDailyPriceModel(id: $id, price: $price, productId: $productId, createdAt: $createdAt, updatedAt: $updatedAt)';
+  return 'ProductDailyPriceModel(id: $id, price: $price, segmentPrice: $segmentPrice, productId: $productId, createdAt: $createdAt, updatedAt: $updatedAt)';
 }
 
 
@@ -1268,7 +1271,7 @@ abstract mixin class $ProductDailyPriceModelCopyWith<$Res>  {
   factory $ProductDailyPriceModelCopyWith(ProductDailyPriceModel value, $Res Function(ProductDailyPriceModel) _then) = _$ProductDailyPriceModelCopyWithImpl;
 @useResult
 $Res call({
-@JsonKey(name: 'id') int? id,@JsonKey(name: 'price') double? price,@JsonKey(name: 'product_id') int? productId,@JsonKey(name: 'created_at') String? createdAt,@JsonKey(name: 'updated_at') String? updatedAt
+@JsonKey(name: 'id') int? id,@JsonKey(name: 'price') double? price,@JsonKey(name: 'segment_price') double? segmentPrice,@JsonKey(name: 'product_id') int? productId,@JsonKey(name: 'created_at') String? createdAt,@JsonKey(name: 'updated_at') String? updatedAt
 });
 
 
@@ -1285,10 +1288,11 @@ class _$ProductDailyPriceModelCopyWithImpl<$Res>
 
 /// Create a copy of ProductDailyPriceModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = freezed,Object? price = freezed,Object? productId = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = freezed,Object? price = freezed,Object? segmentPrice = freezed,Object? productId = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,}) {
   return _then(_self.copyWith(
 id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int?,price: freezed == price ? _self.price : price // ignore: cast_nullable_to_non_nullable
+as double?,segmentPrice: freezed == segmentPrice ? _self.segmentPrice : segmentPrice // ignore: cast_nullable_to_non_nullable
 as double?,productId: freezed == productId ? _self.productId : productId // ignore: cast_nullable_to_non_nullable
 as int?,createdAt: freezed == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as String?,updatedAt: freezed == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
@@ -1377,10 +1381,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: 'id')  int? id, @JsonKey(name: 'price')  double? price, @JsonKey(name: 'product_id')  int? productId, @JsonKey(name: 'created_at')  String? createdAt, @JsonKey(name: 'updated_at')  String? updatedAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: 'id')  int? id, @JsonKey(name: 'price')  double? price, @JsonKey(name: 'segment_price')  double? segmentPrice, @JsonKey(name: 'product_id')  int? productId, @JsonKey(name: 'created_at')  String? createdAt, @JsonKey(name: 'updated_at')  String? updatedAt)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ProductDailyPriceModel() when $default != null:
-return $default(_that.id,_that.price,_that.productId,_that.createdAt,_that.updatedAt);case _:
+return $default(_that.id,_that.price,_that.segmentPrice,_that.productId,_that.createdAt,_that.updatedAt);case _:
   return orElse();
 
 }
@@ -1398,10 +1402,10 @@ return $default(_that.id,_that.price,_that.productId,_that.createdAt,_that.updat
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: 'id')  int? id, @JsonKey(name: 'price')  double? price, @JsonKey(name: 'product_id')  int? productId, @JsonKey(name: 'created_at')  String? createdAt, @JsonKey(name: 'updated_at')  String? updatedAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: 'id')  int? id, @JsonKey(name: 'price')  double? price, @JsonKey(name: 'segment_price')  double? segmentPrice, @JsonKey(name: 'product_id')  int? productId, @JsonKey(name: 'created_at')  String? createdAt, @JsonKey(name: 'updated_at')  String? updatedAt)  $default,) {final _that = this;
 switch (_that) {
 case _ProductDailyPriceModel():
-return $default(_that.id,_that.price,_that.productId,_that.createdAt,_that.updatedAt);case _:
+return $default(_that.id,_that.price,_that.segmentPrice,_that.productId,_that.createdAt,_that.updatedAt);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1418,10 +1422,10 @@ return $default(_that.id,_that.price,_that.productId,_that.createdAt,_that.updat
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: 'id')  int? id, @JsonKey(name: 'price')  double? price, @JsonKey(name: 'product_id')  int? productId, @JsonKey(name: 'created_at')  String? createdAt, @JsonKey(name: 'updated_at')  String? updatedAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: 'id')  int? id, @JsonKey(name: 'price')  double? price, @JsonKey(name: 'segment_price')  double? segmentPrice, @JsonKey(name: 'product_id')  int? productId, @JsonKey(name: 'created_at')  String? createdAt, @JsonKey(name: 'updated_at')  String? updatedAt)?  $default,) {final _that = this;
 switch (_that) {
 case _ProductDailyPriceModel() when $default != null:
-return $default(_that.id,_that.price,_that.productId,_that.createdAt,_that.updatedAt);case _:
+return $default(_that.id,_that.price,_that.segmentPrice,_that.productId,_that.createdAt,_that.updatedAt);case _:
   return null;
 
 }
@@ -1433,11 +1437,12 @@ return $default(_that.id,_that.price,_that.productId,_that.createdAt,_that.updat
 @JsonSerializable()
 
 class _ProductDailyPriceModel implements ProductDailyPriceModel {
-  const _ProductDailyPriceModel({@JsonKey(name: 'id') this.id, @JsonKey(name: 'price') this.price, @JsonKey(name: 'product_id') this.productId, @JsonKey(name: 'created_at') this.createdAt, @JsonKey(name: 'updated_at') this.updatedAt});
+  const _ProductDailyPriceModel({@JsonKey(name: 'id') this.id, @JsonKey(name: 'price') this.price, @JsonKey(name: 'segment_price') this.segmentPrice, @JsonKey(name: 'product_id') this.productId, @JsonKey(name: 'created_at') this.createdAt, @JsonKey(name: 'updated_at') this.updatedAt});
   factory _ProductDailyPriceModel.fromJson(Map<String, dynamic> json) => _$ProductDailyPriceModelFromJson(json);
 
 @override@JsonKey(name: 'id') final  int? id;
 @override@JsonKey(name: 'price') final  double? price;
+@override@JsonKey(name: 'segment_price') final  double? segmentPrice;
 @override@JsonKey(name: 'product_id') final  int? productId;
 @override@JsonKey(name: 'created_at') final  String? createdAt;
 @override@JsonKey(name: 'updated_at') final  String? updatedAt;
@@ -1455,16 +1460,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProductDailyPriceModel&&(identical(other.id, id) || other.id == id)&&(identical(other.price, price) || other.price == price)&&(identical(other.productId, productId) || other.productId == productId)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProductDailyPriceModel&&(identical(other.id, id) || other.id == id)&&(identical(other.price, price) || other.price == price)&&(identical(other.segmentPrice, segmentPrice) || other.segmentPrice == segmentPrice)&&(identical(other.productId, productId) || other.productId == productId)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,price,productId,createdAt,updatedAt);
+int get hashCode => Object.hash(runtimeType,id,price,segmentPrice,productId,createdAt,updatedAt);
 
 @override
 String toString() {
-  return 'ProductDailyPriceModel(id: $id, price: $price, productId: $productId, createdAt: $createdAt, updatedAt: $updatedAt)';
+  return 'ProductDailyPriceModel(id: $id, price: $price, segmentPrice: $segmentPrice, productId: $productId, createdAt: $createdAt, updatedAt: $updatedAt)';
 }
 
 
@@ -1475,7 +1480,7 @@ abstract mixin class _$ProductDailyPriceModelCopyWith<$Res> implements $ProductD
   factory _$ProductDailyPriceModelCopyWith(_ProductDailyPriceModel value, $Res Function(_ProductDailyPriceModel) _then) = __$ProductDailyPriceModelCopyWithImpl;
 @override @useResult
 $Res call({
-@JsonKey(name: 'id') int? id,@JsonKey(name: 'price') double? price,@JsonKey(name: 'product_id') int? productId,@JsonKey(name: 'created_at') String? createdAt,@JsonKey(name: 'updated_at') String? updatedAt
+@JsonKey(name: 'id') int? id,@JsonKey(name: 'price') double? price,@JsonKey(name: 'segment_price') double? segmentPrice,@JsonKey(name: 'product_id') int? productId,@JsonKey(name: 'created_at') String? createdAt,@JsonKey(name: 'updated_at') String? updatedAt
 });
 
 
@@ -1492,10 +1497,11 @@ class __$ProductDailyPriceModelCopyWithImpl<$Res>
 
 /// Create a copy of ProductDailyPriceModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = freezed,Object? price = freezed,Object? productId = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = freezed,Object? price = freezed,Object? segmentPrice = freezed,Object? productId = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,}) {
   return _then(_ProductDailyPriceModel(
 id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int?,price: freezed == price ? _self.price : price // ignore: cast_nullable_to_non_nullable
+as double?,segmentPrice: freezed == segmentPrice ? _self.segmentPrice : segmentPrice // ignore: cast_nullable_to_non_nullable
 as double?,productId: freezed == productId ? _self.productId : productId // ignore: cast_nullable_to_non_nullable
 as int?,createdAt: freezed == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as String?,updatedAt: freezed == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable

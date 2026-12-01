@@ -14,10 +14,13 @@ class RouteConfig {
       ),
       RouteBuilder.goRoute(
         routeName: CustomerStatementPage.routeName,
-        builder: (context, state) => CustomerStatementPage(
-          customerId: kDebugMode ? 1 : state.extra! as int,
-          customerName: kDebugMode ? 'ام عبدالرحمن' : state.extra! as String,
-        ),
+        builder: (context, state) {
+          final extra = state.extra as ({int id, String name});
+          return CustomerStatementPage(
+            customerId: extra.id,
+            customerName: extra.name,
+          );
+        },
       ),
       RouteBuilder.goRoute(
         routeName: CustomerStatementExcelPage.routeName,
