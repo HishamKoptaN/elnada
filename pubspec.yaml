@@ -4,6 +4,7 @@ publish_to: 'none'
 version: 1.0.0+1
 environment:
   sdk: ^3.11.0
+  flutter: '3.38.4'
 dependencies:
   flutter_thermal_printer: ^2.0.1
   syncfusion_flutter_pdf: ^33.1.44
