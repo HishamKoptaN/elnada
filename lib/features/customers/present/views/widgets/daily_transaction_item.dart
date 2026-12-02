@@ -80,7 +80,7 @@ class DailyTransactionItem extends StatelessWidget {
                           ),
                         ),
                         if (detail.total != null) ...[
-                          Spacer(),
+                          const Spacer(),
                           Text(
                             '${detail.total} ريال',
                             style: TextStyle(
