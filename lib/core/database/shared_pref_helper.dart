@@ -10,7 +10,7 @@ class SharedPrefHelper {
   static Future<void> removeData({required String key}) async {
     debugPrint('SharedPrefHelper : data with key : $key has been removed');
     final SharedPreferencesAsync sharedPreferences =
-        await SharedPreferencesAsync();
+        SharedPreferencesAsync();
     await sharedPreferences.remove(key);
   }
 
@@ -18,7 +18,7 @@ class SharedPrefHelper {
   static Future<void> clearAllData() async {
     debugPrint('SharedPrefHelper : all data has been cleared');
     final SharedPreferencesAsync sharedPreferences =
-        await SharedPreferencesAsync();
+        SharedPreferencesAsync();
     await sharedPreferences.clear();
   }
 
@@ -27,7 +27,7 @@ class SharedPrefHelper {
     required String key,
     required dynamic value,
   }) async {
-    final SharedPreferencesAsync prefs = await SharedPreferencesAsync();
+    final SharedPreferencesAsync prefs = SharedPreferencesAsync();
     debugPrint('SharedPrefHelper : setData with key : $key and value : $value');
     switch (value.runtimeType) {
       case String:
@@ -50,7 +50,7 @@ class SharedPrefHelper {
   //! استرجاع قائمة من الأرقام المحفوظة محليًا بناءً على مفتاح معين
   static Future<List<int>> getIntList({required String key}) async {
     debugPrint('SharedPrefHelper : get Int List with key : $key ');
-    final SharedPreferencesAsync prefs = await SharedPreferencesAsync();
+    final SharedPreferencesAsync prefs = SharedPreferencesAsync();
     final favorites = prefs.getStringList(key);
 
     final result = <int>[];
@@ -74,7 +74,7 @@ class SharedPrefHelper {
     debugPrint(
       'SharedPrefHelper : updateList with key : $key and value : $value',
     );
-    final prefs = await SharedPreferencesAsync();
+    final prefs = SharedPreferencesAsync();
     final list = await getIntList(key: key);
     if (add && !list.contains(value)) {
       debugPrint('SharedPrefHelper : add ');
@@ -90,7 +90,7 @@ class SharedPrefHelper {
   static Future<bool> getBool({required String key}) async {
     debugPrint('SharedPrefHelper : getBool with key : $key');
     final SharedPreferencesAsync sharedPreferences =
-        await SharedPreferencesAsync();
+        SharedPreferencesAsync();
     return await sharedPreferences.getBool(key) ?? false;
   }
 
@@ -98,7 +98,7 @@ class SharedPrefHelper {
   static Future<double> getDouble({required String key}) async {
     debugPrint('SharedPrefHelper : getDouble with key : $key');
     final SharedPreferencesAsync sharedPreferences =
-        await SharedPreferencesAsync();
+        SharedPreferencesAsync();
     return await sharedPreferences.getDouble(key) ?? 0.0;
   }
 
@@ -106,7 +106,7 @@ class SharedPrefHelper {
   static Future<int?> getInt({required String key}) async {
     debugPrint('SharedPrefHelper : getInt with key : $key');
     final SharedPreferencesAsync sharedPreferences =
-        await SharedPreferencesAsync();
+        SharedPreferencesAsync();
     return sharedPreferences.getInt(key);
   }
 
@@ -114,7 +114,7 @@ class SharedPrefHelper {
   static Future<String?> getString({required String key}) async {
     debugPrint('SharedPrefHelper : getString with key : $key');
     final SharedPreferencesAsync sharedPreferences =
-        await SharedPreferencesAsync();
+        SharedPreferencesAsync();
     final String? value = await sharedPreferences.getString(key);
     return value;
   }

@@ -10,7 +10,7 @@ abstract class InjectionModule {
       InternetConnection.createInstance();
   @preResolve
   Future<SharedPreferencesAsync> get prefs async =>
-      await SharedPreferencesAsync();
+      SharedPreferencesAsync();
   @singleton
   FlutterSecureStorage get secureStorage => const FlutterSecureStorage();
 }
