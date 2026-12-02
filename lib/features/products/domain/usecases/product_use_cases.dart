@@ -6,8 +6,8 @@ import '../repo/product_repo.dart';
 
 @singleton
 class ProductsUseCases {
-  final ProductsRepo productRepo;
   ProductsUseCases(this.productRepo);
+  final ProductsRepo productRepo;
   Future<ApiResult<ProductDailyPriceEntity?>> updateProductPrice({
     required UpdateProductPriceReqEntity updateProductPriceReq,
   }) async {

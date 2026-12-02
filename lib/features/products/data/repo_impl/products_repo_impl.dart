@@ -10,8 +10,8 @@ import '../mappers/products_mapper.dart';
 
 @Singleton(as: ProductsRepo)
 class ProductsRepoImpl implements ProductsRepo {
-  final ProductsFirestoreDataSource productsDataSource;
   ProductsRepoImpl(this.productsDataSource);
+  final ProductsFirestoreDataSource productsDataSource;
 
   @override
   Future<ApiResult<ProductDailyPriceEntity?>> updateProductPrice({

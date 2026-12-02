@@ -5,6 +5,12 @@ import 'package:equatable/equatable.dart';
 /// This is the foundation for all custom exceptions in the application.
 /// It includes a message, optional error code, and stack trace for better debugging.
 abstract class AppException implements Exception, Equatable {
+  const AppException({
+    required this.message,
+    this.code,
+    this.stackTrace,
+  });
+
   /// A human-readable error message
   final String message;
   
@@ -13,12 +19,6 @@ abstract class AppException implements Exception, Equatable {
   
   /// The stack trace at the point where the exception was thrown
   final StackTrace? stackTrace;
-
-  const AppException({
-    required this.message,
-    this.code,
-    this.stackTrace,
-  });
 
   @override
   String toString() => '$runtimeType(message: $message${code != null ? ', code: $code' : ''})';
@@ -75,15 +75,15 @@ class NetworkException extends AppException {
 
 /// Exception thrown when there's a validation error
 class ValidationException extends AppException {
-  /// The field that failed validation
-  final String? field;
-
   const ValidationException({
     required super.message,
     this.field,
     super.code = 'validation_error',
     super.stackTrace,
   });
+
+  /// The field that failed validation
+  final String? field;
 
   @override
   List<Object?> get props => [...super.props, field];
@@ -136,15 +136,15 @@ class WrongPasswordException extends AppException {
 
 /// Exception thrown when there are too many requests
 class TooManyRequestsException extends AppException {
-  /// The time to wait before making another request (in seconds)
-  final int? retryAfter;
-
   const TooManyRequestsException({
     super.message = 'Too many requests. Please try again later',
     super.code = 'too_many_requests',
     this.retryAfter,
     super.stackTrace,
   });
+
+  /// The time to wait before making another request (in seconds)
+  final int? retryAfter;
 
   @override
   List<Object?> get props => [...super.props, retryAfter];

@@ -9,10 +9,10 @@ abstract class NetworkInfo {
   as: NetworkInfo,
 )
 class NetworkInfoImpl implements NetworkInfo {
-  final InternetConnection connectionChecker;
   NetworkInfoImpl({
     required this.connectionChecker,
   });
+  final InternetConnection connectionChecker;
   @override
   Future<bool> get isConnected async =>
       await connectionChecker.hasInternetAccess;

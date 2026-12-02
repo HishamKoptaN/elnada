@@ -7,8 +7,8 @@ import '../entities/create_daily_order_req_entity.dart';
 
 @singleton
 class DailyOrdersUseCases {
-  final DailyOrdersRepo dailyOrdersRepo;
   DailyOrdersUseCases(this.dailyOrdersRepo);
+  final DailyOrdersRepo dailyOrdersRepo;
   Future<ApiResult<CustomerDailyReportEntity?>> create({
     required CreateDailyOrderReqEntity createDailyOrderReq,
   }) async {

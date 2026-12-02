@@ -12,8 +12,8 @@ import '../models/update_daily_collection_req_model.dart';
 
 @Singleton(as: DailyCollectionsRepo)
 class DailyCollectionsRepoImpl implements DailyCollectionsRepo {
-  final DailyCollectionsFirestoreDataSource dailyCollectionsDataSource;
   DailyCollectionsRepoImpl(this.dailyCollectionsDataSource);
+  final DailyCollectionsFirestoreDataSource dailyCollectionsDataSource;
 
   @override
   Future<ApiResult<CustomerDailyReportEntity?>> create({

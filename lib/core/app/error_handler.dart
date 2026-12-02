@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
 
 class ErrorApp extends StatelessWidget {
-  final FlutterErrorDetails? errorDetails;
-  
   const ErrorApp({super.key, this.errorDetails});
+
+  final FlutterErrorDetails? errorDetails;
 
   @override
   Widget build(BuildContext context) {

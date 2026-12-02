@@ -3,9 +3,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../daily_transactions/domain/entities/daily_transaction_entity.dart';
 
 class DailyTransactionItem extends StatelessWidget {
-  final DailyTransactionEntity transaction;
-
   const DailyTransactionItem({super.key, required this.transaction});
+
+  final DailyTransactionEntity transaction;
 
   @override
   Widget build(BuildContext context) {

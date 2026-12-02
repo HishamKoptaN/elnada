@@ -10,20 +10,6 @@ part 'api_error_model.g.dart';
   includeIfNull: false,
 )
 class ApiErrorModel extends Equatable {
-  final String? message;
-  final int? statusCode;
-  final dynamic data;
-  @JsonKey(name: 'error')
-  final String? error;
-  @JsonKey(name: 'type')
-  final String? type;
-  @JsonKey(name: 'title')
-  final String? title;
-  @JsonKey(name: 'detail')
-  final String? detail;
-  @JsonKey(name: 'instance')
-  final String? instance;
-
   const ApiErrorModel({
     this.message,
     this.statusCode,
@@ -88,6 +74,20 @@ class ApiErrorModel extends Equatable {
 
   factory ApiErrorModel.fromJson(Map<String, dynamic> json) =>
       _$ApiErrorModelFromJson(json);
+
+  final String? message;
+  final int? statusCode;
+  final dynamic data;
+  @JsonKey(name: 'error')
+  final String? error;
+  @JsonKey(name: 'type')
+  final String? type;
+  @JsonKey(name: 'title')
+  final String? title;
+  @JsonKey(name: 'detail')
+  final String? detail;
+  @JsonKey(name: 'instance')
+  final String? instance;
 
   Map<String, dynamic> toJson() => _$ApiErrorModelToJson(this);
 
