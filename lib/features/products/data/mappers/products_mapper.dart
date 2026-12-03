@@ -5,7 +5,7 @@ extension UpdateProductPriceReqEntityMapper on UpdateProductPriceReqEntity {
   UpdateProductPriceReqModel toModel() {
     return UpdateProductPriceReqModel(
       productId: productId.value ?? 0,
-      price: double.parse(price.value ?? "0"),
+      price: double.parse(price.value ?? '0'),
       segmentPrice: double.tryParse(segmentPrice?.value ?? ''),
       date: date,
     );
