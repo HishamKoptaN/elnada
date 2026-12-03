@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../domain/entities/customer_daily_report_details_res_entity.dart';
 import '../../../domain/entities/customer_daily_reports_res_entity.dart';
