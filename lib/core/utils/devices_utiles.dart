@@ -16,10 +16,10 @@ class DevicesUtils {
 
 Size getDesingSize({required double width}) {
   if (width >= 1024) {
-    return Size(1440, 1162);
+    return const Size(1440, 1162);
   } else if (width >= 600) {
-    return Size(1440, 1162);
+    return const Size(1440, 1162);
   } else {
-    return Size(1440, 1162);
+    return const Size(1440, 1162);
   }
 }

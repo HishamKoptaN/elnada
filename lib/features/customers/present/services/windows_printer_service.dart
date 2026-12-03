@@ -32,7 +32,7 @@ class WindowsPrinterService {
     CustomerEntity customer,
     CustomerDailyReportDetailsResEntity details,
   ) {
-    List<int> bytes = [];
+    final List<int> bytes = [];
 
     // ESC/POS commands
     bytes.addAll([0x1B, 0x40]); // Initialize printer
@@ -127,7 +127,7 @@ class WindowsPrinterService {
     bool isBold = false,
     bool isCentered = false,
   }) {
-    List<int> bytes = [];
+    final List<int> bytes = [];
 
     if (isBold) {
       bytes.addAll([0x1B, 0x45, 0x01]); // Bold on

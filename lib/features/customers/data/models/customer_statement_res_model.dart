@@ -8,8 +8,8 @@ part 'customer_statement_res_model.g.dart';
 abstract class CustomerStatementReportDetailsResModel
     with _$CustomerStatementReportDetailsResModel {
   const factory CustomerStatementReportDetailsResModel({
-    @JsonKey(name: "period") PeriodModel? period,
-    @JsonKey(name: "data") List<CustomerDailyReportDetailsResModel>? data,
+    @JsonKey(name: 'period') PeriodModel? period,
+    @JsonKey(name: 'data') List<CustomerDailyReportDetailsResModel>? data,
   }) = _CustomerStatementReportDetailsResModel;
   factory CustomerStatementReportDetailsResModel.fromJson(
     Map<String, dynamic> json,
@@ -19,8 +19,8 @@ abstract class CustomerStatementReportDetailsResModel
 @freezed
 abstract class PeriodModel with _$PeriodModel {
   const factory PeriodModel({
-    @JsonKey(name: "from") DateTime? from,
-    @JsonKey(name: "to") DateTime? to,
+    @JsonKey(name: 'from') DateTime? from,
+    @JsonKey(name: 'to') DateTime? to,
   }) = _PeriodModel;
   factory PeriodModel.fromJson(Map<String, dynamic> json) =>
       _$PeriodModelFromJson(json);
