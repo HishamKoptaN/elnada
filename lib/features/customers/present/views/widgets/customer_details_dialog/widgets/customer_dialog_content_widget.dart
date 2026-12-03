@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_esc_pos_utils/flutter_esc_pos_utils.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../../domain/entities/customer_daily_report_details_res_entity.dart';
 import '../../../../../domain/entities/customer_daily_reports_res_entity.dart';
@@ -8,7 +7,6 @@ import 'order_row_widget.dart';
 import 'collection_row_widget.dart';
 import 'transaction_widgets.dart';
 import '../../../../services/customer_invoice_print_service.dart';
-import '../../../../services/thermal_printer_service.dart';
 
 class CustomerDialogContentWidget extends StatelessWidget {
   const CustomerDialogContentWidget({

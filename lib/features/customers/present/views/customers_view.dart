@@ -1,12 +1,8 @@
-import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:syncfusion_flutter_datagrid/datagrid.dart';
 import '../../../../core/di/dependency_injection.dart';
 import '../blocs/bloc/customers_bloc.dart';
 import '../widgets/customers_view_widget.dart';
-import '../widgets/auto_updater_widget.dart';
 import '../services/print_service.dart';
 import 'widgets/customer_details_dialog/types/create_customer_dialog.dart';
 import 'widgets/data_grid/daily_customer_reports_data_source.dart';

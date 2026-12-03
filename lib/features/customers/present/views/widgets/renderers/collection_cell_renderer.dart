@@ -9,7 +9,7 @@ class CollectionCellRenderer implements CellRenderer {
   @override
   Widget render(DataGridCell cell) {
     final List<DailyCollectionEntity> collections = cell.value;
-    double total = collections.fold(
+    final double total = collections.fold(
       0,
       (sum, c) => sum + (double.tryParse(c.amount.toString()) ?? 0),
     );
