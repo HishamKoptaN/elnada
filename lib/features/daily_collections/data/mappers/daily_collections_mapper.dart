@@ -2,7 +2,6 @@ import '../../../../core/utils/date_formatter.dart';
 import '../../domain/entities/daily_collection_entity.dart';
 import '../models/collection_model.dart';
 import '../models/create_daily_collection_req_model.dart';
-import '../models/update_daily_collection_req_model.dart';
 import '../../domain/entities/create_daily_collaction_req_entity.dart';
 
 extension CollectionMapper on CollectionModel {

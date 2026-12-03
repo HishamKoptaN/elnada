@@ -11,8 +11,8 @@ import '../mappers/daily_orders_mapper.dart';
 
 @Singleton(as: DailyOrdersRepo)
 class DailyOrdersRepoImpl implements DailyOrdersRepo {
-  final DailyOrdersFirestoreDataSource dailyOrdersDataSource;
   DailyOrdersRepoImpl(this.dailyOrdersDataSource);
+  final DailyOrdersFirestoreDataSource dailyOrdersDataSource;
 
   @override
   Future<ApiResult<CustomerDailyReportEntity?>> create({

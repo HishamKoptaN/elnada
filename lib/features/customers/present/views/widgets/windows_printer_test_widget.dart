@@ -67,13 +67,13 @@ class _WindowsPrinterTestWidgetState extends State<WindowsPrinterTestWidget> {
     if (_selectedPort == null) return;
 
     // إنشاء بيانات اختبار
-    final customer = CustomerEntity(
+    final customer = const CustomerEntity(
       id: 1,
       name: 'أحمد محمد',
       phone: '01000000000',
     );
 
-    final details = CustomerDailyReportDetailsResEntity(
+    final details = const CustomerDailyReportDetailsResEntity(
       yesterdayClosedBalance: '100.50',
       closingBalance: '250.75',
       orders: [
@@ -195,11 +195,11 @@ class _WindowsPrinterTestWidgetState extends State<WindowsPrinterTestWidget> {
                 ),
                 child: Row(
                   children: [
-                    Icon(Icons.check_circle, color: Colors.green),
+                    const Icon(Icons.check_circle, color: Colors.green),
                     SizedBox(width: 8.w),
                     Text(
                       'المنفذ $_selectedPort جاهز للطباعة',
-                      style: TextStyle(color: Colors.green),
+                      style: const TextStyle(color: Colors.green),
                     ),
                   ],
                 ),
