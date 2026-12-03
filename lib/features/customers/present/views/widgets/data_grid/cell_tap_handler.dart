@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_datagrid/datagrid.dart';
 import '../../../blocs/bloc/customers_bloc.dart';
 import 'customer_details_dialog.dart';
