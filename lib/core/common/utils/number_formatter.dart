@@ -14,7 +14,7 @@ class NumberFormatter {
   /// - "" -> "0"
   /// - "invalid" -> "invalid"
   static String format(dynamic value) {
-    if (value == null || value == "") return '0';
+    if (value == null || value == '') return '0';
     
     num? parsedValue;
 
@@ -32,13 +32,13 @@ class NumberFormatter {
 
   /// Formats a number as currency (adds currency symbol)
   /// [currencySymbol] defaults to "ج.م" (Egyptian Pound)
-  static String formatCurrency(dynamic value, {String currencySymbol = "ج.م"}) {
+  static String formatCurrency(dynamic value, {String currencySymbol = 'ج.م'}) {
     return '${format(value)} $currencySymbol';
   }
 
   /// Formats a number with thousands separators only (no decimal places)
   static String formatInteger(dynamic value) {
-    if (value == null || value == "") return '0';
+    if (value == null || value == '') return '0';
     
     num? parsedValue;
 
@@ -56,7 +56,7 @@ class NumberFormatter {
 
   /// Formats a number with exactly 2 decimal places
   static String formatWithTwoDecimals(dynamic value) {
-    if (value == null || value == "") return '0.00';
+    if (value == null || value == '') return '0.00';
     
     num? parsedValue;
 
