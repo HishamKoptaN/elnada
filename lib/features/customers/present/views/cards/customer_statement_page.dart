@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -6,6 +7,7 @@ import '../../../../../core/di/dependency_injection.dart';
 import '../../../../../core/widgets/custom_circular_progress.dart';
 import '../../../../customer_account/present/bloc/customer_account_bloc.dart';
 import '../../../../customer_account/present/widgets/account_entries_list.dart';
+import '../../../../customer_account/domain/services/customer_account_csv_exporter.dart';
 import '../../../../customer_account/present/widgets/account_summary_card.dart';
 
 class CustomerStatementPage extends StatefulWidget {
@@ -35,7 +37,34 @@ class _CustomerStatementPageState extends State<CustomerStatementPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('كشف حساب ${widget.customerName}')),
+      appBar: AppBar(
+        title: Text('كشف حساب ${widget.customerName}'),
+        actions: [
+          BlocBuilder<CustomerAccountBloc, CustomerAccountState>(
+            builder: (context, state) {
+              final account = state.maybeWhen(
+                loaded: (account) => account,
+                orElse: () => null,
+              );
+              return IconButton(
+                icon: const Icon(Icons.copy),
+                tooltip: 'نسخ CSV',
+                onPressed: account == null
+                    ? null
+                    : () async {
+                        final csv = CustomerAccountCsvExporter.export(account);
+                        await Clipboard.setData(ClipboardData(text: csv));
+                        if (context.mounted) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(content: Text('تم نسخ CSV')),
+                          );
+                        }
+                      },
+              );
+            },
+          ),
+        ],
+      ),
       body: BlocBuilder<CustomerAccountBloc, CustomerAccountState>(
         builder: (context, state) {
           return state.maybeMap(
