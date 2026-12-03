@@ -7,7 +7,7 @@ extension ReturnProductWeightReqEntityMapper on ReturnProductWeightReqEntity {
       id: id?.value ?? 0,
       customerId: customerId?.value ?? 0,
       productId: productId?.value ?? 0,
-      weight: double.parse(weight?.value ?? "0"),
+      weight: double.parse(weight?.value ?? '0'),
       date: date,
     );
   }
