@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../models/grid_columns.dart';
 
 /// Manages cell styling and color schemes for the data grid
