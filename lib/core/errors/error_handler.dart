@@ -29,10 +29,10 @@ class AppErrorHandler {
 }
 
 class ErrorWidget extends StatelessWidget {
+  const ErrorWidget({super.key, required this.message, this.onRetry});
+
   final String message;
   final VoidCallback? onRetry;
-
-  const ErrorWidget({super.key, required this.message, this.onRetry});
 
   @override
   Widget build(BuildContext context) {

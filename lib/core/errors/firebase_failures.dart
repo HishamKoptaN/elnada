@@ -5,6 +5,12 @@ import 'package:equatable/equatable.dart';
 /// All Firebase-specific failures should extend this class to ensure consistent
 /// error handling throughout the app.
 abstract class FirebaseFailure extends Equatable {
+  const FirebaseFailure({
+    required this.message,
+    this.code,
+    this.error,
+  });
+
   /// A human-readable error message
   final String message;
 
@@ -13,12 +19,6 @@ abstract class FirebaseFailure extends Equatable {
 
   /// The original error object, if available
   final dynamic error;
-
-  const FirebaseFailure({
-    required this.message,
-    this.code,
-    this.error,
-  });
 
   @override
   String toString() => 'FirebaseFailure: $message${code != null ? ' ($code)' : ''}';
@@ -113,15 +113,15 @@ class EmailNotVerifiedFailure extends FirebaseFailure {
 
 /// Thrown when too many requests are made in a short period
 class TooManyRequestsFailure extends FirebaseFailure {
-  /// The time to wait before making another request (in seconds)
-  final Duration? retryAfter;
-
   const TooManyRequestsFailure({
     super.message = 'Too many requests. Please try again later.',
     super.code = 'too_many_requests',
     this.retryAfter,
     super.error,
   });
+
+  /// The time to wait before making another request (in seconds)
+  final Duration? retryAfter;
 
   @override
   List<Object?> get props => [...super.props, retryAfter];
