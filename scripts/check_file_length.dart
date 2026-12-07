@@ -3,11 +3,11 @@
 import 'dart:io';
 
 void main(List<String> arguments) {
-  print('🔍 فحص طول الملفات في المشروع...\n');
+  stdout.writeln('🔍 فحص طول الملفات في المشروع...\n');
   
   final libDir = Directory('lib');
   if (!libDir.existsSync()) {
-    print('❌ مجلد lib غير موجود');
+    stdout.writeln('❌ مجلد lib غير موجود');
     return;
   }
   
@@ -17,8 +17,8 @@ void main(List<String> arguments) {
       .cast<File>()
       .toList();
   
-  print('📊 إحصائيات المشروع:');
-  print('عدد الملفات: ${dartFiles.length}\n');
+  stdout.writeln('📊 إحصائيات المشروع:');
+  stdout.writeln('عدد الملفات: ${dartFiles.length}\n');
   
   int totalFiles = 0;
   int filesUnder80 = 0;
@@ -37,7 +37,7 @@ void main(List<String> arguments) {
         filesUnder80++;
       } else {
         filesOver80++;
-        print('🔴 ${file.path}: $lineCount سطر (تجاوز الحد المسموح)');
+        stdout.writeln('🔴 ${file.path}: $lineCount سطر (تجاوز الحد المسموح)');
       }
       
       if (lineCount > maxLines) {
@@ -46,24 +46,24 @@ void main(List<String> arguments) {
       }
       
     } catch (e) {
-      print('❌ خطأ في قراءة الملف ${file.path}: $e');
+      stdout.writeln('❌ خطأ في قراءة الملف ${file.path}: $e');
     }
   }
   
-  print('\n📈 النتائج النهائية:');
-  print('✅ ملفات تحت 80 سطر: $filesUnder80');
-  print('🔴 ملفات فوق 80 سطر: $filesOver80');
-  print('📊 نسبة الامتثال: ${((filesUnder80 / totalFiles) * 100).toStringAsFixed(1)}%');
+  stdout.writeln('\n📈 النتائج النهائية:');
+  stdout.writeln('✅ ملفات تحت 80 سطر: $filesUnder80');
+  stdout.writeln('🔴 ملفات فوق 80 سطر: $filesOver80');
+  stdout.writeln('📊 نسبة الامتثال: ${((filesUnder80 / totalFiles) * 100).toStringAsFixed(1)}%');
   
   if (longestFile != null) {
-    print('\n📏 أطول ملف:');
-    print('$longestFile: $maxLines سطر');
+    stdout.writeln('\n📏 أطول ملف:');
+    stdout.writeln('$longestFile: $maxLines سطر');
   }
   
   if (filesOver80 > 0) {
-    print('\n⚠️  تنبيه: يوجد $filesOver80 ملفات تحتاج إلى تقسيم');
-    print('👆 راجع معايير البرمجة في CODING_STANDARDS.md');
+    stdout.writeln('\n⚠️  تنبيه: يوجد $filesOver80 ملفات تحتاج إلى تقسيم');
+    stdout.writeln('👆 راجع معايير البرمجة في CODING_STANDARDS.md');
   } else {
-    print('\n🎉 ممتاز! جميع الملفات تلتزم بالمعيار');
+    stdout.writeln('\n🎉 ممتاز! جميع الملفات تلتزم بالمعيار');
   }
 }

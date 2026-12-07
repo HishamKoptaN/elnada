@@ -1,3 +1,5 @@
+import 'package:logger/logger.dart';
+
 import 'env.dart';
 import 'envs/dev_env.dart';
 import 'envs/prod_env.dart';
@@ -16,7 +18,7 @@ class EnvConfig {
         return DevEnv();
       default:
         // Log warning for unknown environment
-        print('⚠️ Unknown environment: $_envTag, defaulting to dev');
+        Logger().w('⚠️ Unknown environment: $_envTag, defaulting to dev');
         return DevEnv();
     }
   }
