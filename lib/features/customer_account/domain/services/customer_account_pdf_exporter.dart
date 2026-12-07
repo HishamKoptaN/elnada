@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
@@ -14,7 +15,21 @@ class CustomerAccountPdfExporter {
     CustomerAccountEntity account, {
     String title = 'Customer Account Statement',
   }) async {
-    final pdfDoc = pw.Document();
+    // خط عربي (Cairo) لدعم اللغة العربية داخل PDF.
+    pw.Font? arabicFont;
+    try {
+      final fontData = await rootBundle.load(
+        'assets/fonts/Cairo-VariableFont_slnt,wght.ttf',
+      );
+      arabicFont = pw.Font.ttf(fontData);
+    } catch (_) {
+      arabicFont = null; // الرجوع للخط الافتراضي إن تعذّر التحميل
+    }
+    final pdfDoc = pw.Document(
+      theme: arabicFont == null
+          ? null
+          : pw.ThemeData.withFont(base: arabicFont),
+    );
     final entries = account.entries
         .map(
           (e) => [
