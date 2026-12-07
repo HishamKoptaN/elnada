@@ -20,12 +20,7 @@ class AppRouter {
       routes: RouteConfig.routes,
       navigatorKey: GlobalVariable.navState,
       debugLogDiagnostics: true,
-      redirect: (context, state) {
-        final String currentLocation = state.matchedLocation.replaceFirst(
-          '/',
-          '',
-        );
-      },
+      redirect: (context, state) {},
     );
   }
 }
