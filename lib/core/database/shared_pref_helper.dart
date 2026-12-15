@@ -50,9 +50,6 @@ class SharedPrefHelper {
   //! استرجاع قائمة من الأرقام المحفوظة محليًا بناءً على مفتاح معين
   static Future<List<int>> getIntList({required String key}) async {
     debugPrint('SharedPrefHelper : get Int List with key : $key ');
-    final SharedPreferencesAsync prefs = SharedPreferencesAsync();
-    final favorites = prefs.getStringList(key);
-
     final result = <int>[];
     // for (final item in favorites) {
     //   final parsed = int.tryParse(item);
