@@ -1,4 +1,5 @@
 import 'package:flutter/services.dart';
+import 'package:printing/printing.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -8,6 +9,7 @@ import '../../../../../core/widgets/custom_circular_progress.dart';
 import '../../../../customer_account/present/bloc/customer_account_bloc.dart';
 import '../../../../customer_account/present/widgets/account_entries_list.dart';
 import '../../../../customer_account/domain/services/customer_account_csv_exporter.dart';
+import '../../../../customer_account/domain/services/customer_account_pdf_exporter.dart';
 import '../../../../customer_account/present/widgets/account_summary_card.dart';
 
 class CustomerStatementPage extends StatefulWidget {
@@ -59,6 +61,30 @@ class _CustomerStatementPageState extends State<CustomerStatementPage> {
                             const SnackBar(content: Text('تم نسخ CSV')),
                           );
                         }
+                      },
+              );
+            },
+          ),
+          BlocBuilder<CustomerAccountBloc, CustomerAccountState>(
+            builder: (context, state) {
+              final account = state.maybeWhen(
+                loaded: (account) => account,
+                orElse: () => null,
+              );
+              return IconButton(
+                icon: const Icon(Icons.picture_as_pdf),
+                tooltip: 'مشاركة PDF',
+                onPressed: account == null
+                    ? null
+                    : () async {
+                        final bytes = await CustomerAccountPdfExporter.export(
+                          account,
+                          title: 'كشف حساب ${widget.customerName}',
+                        );
+                        await Printing.sharePdf(
+                          bytes: bytes,
+                          filename: 'customer_account.pdf',
+                        );
                       },
               );
             },
