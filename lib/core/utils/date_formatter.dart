@@ -41,8 +41,6 @@ String formatDate({
       return _formatSimpleDate(parsedDateTime, newPattern);
     case DateDisplayFormat.custom:
       return _formatCustomDate(parsedDateTime, newPattern);
-    default:
-      return _formatRelativeDate(parsedDateTime, newPattern);
   }
 }
 

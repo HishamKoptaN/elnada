@@ -20,7 +20,9 @@ class AppRouter {
       routes: RouteConfig.routes,
       navigatorKey: GlobalVariable.navState,
       debugLogDiagnostics: true,
-      redirect: (context, state) {},
+      redirect: (context, state) {
+        return null;
+      },
     );
   }
 }

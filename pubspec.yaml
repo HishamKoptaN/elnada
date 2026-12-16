@@ -59,7 +59,6 @@ dev_dependencies:
   msix: ^3.16.13
   flutter_bluetooth_printer: ^2.20.0
   build_runner: ^2.6.0
-  json_serializable: ^6.10.0
   freezed: ^3.2.3
   injectable_generator: ^2.4.0
   flutter_launcher_icons: ^0.13.1

@@ -6,8 +6,8 @@ void main() {
     test('fromJson parses top-level fields', () {
       final m = CustomerDailyReportsResModel.fromJson(const {
         'can_insert_previus_day_data': true,
-        'customer_daily_reports': const [],
-        'product_daily_prices': const [],
+        'customer_daily_reports': [],
+        'product_daily_prices': [],
       });
       expect(m.canInsertPreviusDayData, true);
       expect(m.customerDailyReports, isEmpty);
