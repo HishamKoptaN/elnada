@@ -16,7 +16,6 @@ class AutoUpdaterWidget extends StatefulWidget {
 class _AutoUpdaterWidgetState extends State<AutoUpdaterWidget> {
   final updater = ShorebirdUpdater();
   String _updateStatus = 'جاري التحقق من التحديثات...';
-  String _updateUrl = '';
 
   @override
   void initState() {
@@ -68,7 +67,6 @@ class _AutoUpdaterWidgetState extends State<AutoUpdaterWidget> {
         if (latestVersion.trim() != currentVersion.trim()) {
           setState(() {
             _updateStatus = '🔄 تحديث جديد متاح: $latestVersion';
-            _updateUrl = enclosure.getAttribute('url') ?? '';
           });
           _showUpdateDialog();
         } else {
@@ -123,6 +121,7 @@ class _AutoUpdaterWidgetState extends State<AutoUpdaterWidget> {
         _updateStatus = '⬇️ جاري تحميل التحديث...';
       });
       await autoUpdater.checkForUpdates();
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('جاري تحميل التحديث في الخلفية...'),
@@ -130,9 +129,11 @@ class _AutoUpdaterWidgetState extends State<AutoUpdaterWidget> {
         ),
       );
     } catch (e) {
+      if (!mounted) return;
       setState(() {
         _updateStatus = '❌ فشل بدء التحديث';
       });
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('فشل بدء التحديث'),

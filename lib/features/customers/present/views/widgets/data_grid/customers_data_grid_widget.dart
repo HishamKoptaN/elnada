@@ -150,44 +150,6 @@ class CustomersDataGridWidget extends StatelessWidget {
     );
   }
 
-  void _handleEnterKey(
-    BuildContext context,
-    int rowIndex,
-    bool isDesktop,
-    CustomersState state,
-  ) {
-    final customerDailyReport = state.maybeMap(
-      loaded: (loadedState) {
-        return loadedState.customersRes.customerDailyReports?[rowIndex];
-      },
-      orElse: () => null,
-    );
-    if (customerDailyReport != null) {
-      CustomerDetailsDialog.show(
-        context: context,
-        productDailyPrices: state.maybeMap(
-          loaded: (loadedState) {
-            return loadedState.customersRes.productDailyPrices ?? [];
-          },
-          orElse: () {
-            return [];
-          },
-        ),
-        customerDailyReport: customerDailyReport,
-        selectedDate: state.maybeMap(
-          loaded: (s) {
-            return s.selectedDate;
-          },
-          orElse: () {
-            return DateTime.now();
-          },
-        ),
-        canInsertPreviusDayData: canInsertPreviusDayData,
-        index: 0,
-      );
-    }
-  }
-
   void _handleCellTap({
     required DataGridCellTapDetails details,
     required CustomersState state,

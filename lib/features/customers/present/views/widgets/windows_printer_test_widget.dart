@@ -41,11 +41,13 @@ class _WindowsPrinterTestWidgetState extends State<WindowsPrinterTestWidget> {
 
     try {
       final result = await WindowsPrinterService.testPort(_selectedPort!);
+      if (!mounted) return;
       setState(() {
         _portTestResult = result;
         _isTesting = false;
       });
 
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(result ? 'المنفذ يعمل بشكل صحيح' : 'المنفذ غير متاح'),
@@ -53,7 +55,9 @@ class _WindowsPrinterTestWidgetState extends State<WindowsPrinterTestWidget> {
         ),
       );
     } catch (e) {
+      if (!mounted) return;
       setState(() => _isTesting = false);
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('خطأ في اختبار المنفذ: $e'),
@@ -104,6 +108,7 @@ class _WindowsPrinterTestWidgetState extends State<WindowsPrinterTestWidget> {
         portName: _selectedPort!,
       );
 
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('تم إرسال البيانات إلى الطابعة بنجاح'),
@@ -111,6 +116,7 @@ class _WindowsPrinterTestWidgetState extends State<WindowsPrinterTestWidget> {
         ),
       );
     } catch (e) {
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('خطأ في الطباعة: $e'),
