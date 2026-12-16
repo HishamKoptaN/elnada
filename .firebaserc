@@ -1,0 +1,23 @@
+﻿{
+  "projects": {
+    "default": "abujena-dawajen-dev-676ae",
+    "dev": "abujena-dawajen-dev-676ae",
+    "prod": "abujena-dawajen"
+  },
+  "targets": {
+    "abujena-dawajen-dev-676ae": {
+      "hosting": {
+        "dev": [
+          "abujena-dawajen-dev-676ae"
+        ]
+      }
+    },
+    "abujena-dawajen": {
+      "hosting": {
+        "prod": [
+          "abujena-dawajen"
+        ]
+      }
+    }
+  }
+}
