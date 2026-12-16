@@ -138,7 +138,7 @@ class SharedPrefHelper {
       debugPrint('FlutterSecureStorage : getSecuredString with key :');
       return await flutterSecureStorage.read(key: key) ?? '';
     } catch (e) {
-      print('❌ Error storing token: $e');
+      debugPrint('❌ Error storing token: $e');
     }
   }
 
